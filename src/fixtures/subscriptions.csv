@@ -1,0 +1,4 @@
+id,vendor,product,amount,currency,period,status,seats,active_users,last_used_days_ago,category
+sub-4001,SlackLike,ChatPro,300.00,NOK,monthly,active,10,9,2,communication
+sub-4002,TeamChat,TeamChat,250.00,NOK,monthly,active,10,8,3,communication
+sub-4003,OldTool,LegacyCRM,900.00,NOK,monthly,active,5,0,120,crm

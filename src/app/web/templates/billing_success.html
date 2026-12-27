@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Subscription confirmed — FIND MY MONEY™{% endblock %}
+{% block body %}
+<div class="auth-card" style="text-align:center">
+  <h1 class="logo">FIND MY MONEY™</h1>
+  <p style="font-size:48px;margin:18px 0 8px">✓</p>
+  <h2 style="color:var(--teal);margin-bottom:12px">You're subscribed.</h2>
+  <p style="font-size:16px;margin-bottom:24px">Welcome to FIND MY MONEY™. Your pilot subscription is active.</p>
+  <a href="/dashboard{% if org %}?org={{ org.id }}{% endif %}" class="btn" style="display:inline-block">Go to dashboard →</a>
+  <p style="margin-top:14px;font-size:14px">New here? <a href="/guide{% if org %}?org={{ org.id }}{% endif %}">Read the how-to guide</a> — export, connect, and run your first FIND MONEY in about 15 minutes.</p>
+  <p class="muted" style="margin-top:16px;font-size:13px">
+    Receipt sent to {{ user.email }}. Manage your subscription at <a href="/billing{% if org %}?org={{ org.id }}{% endif %}">Billing</a>.
+  </p>
+</div>
+{% endblock %}

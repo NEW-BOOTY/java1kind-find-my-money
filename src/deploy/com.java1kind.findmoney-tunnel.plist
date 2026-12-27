@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright © Devin B. Royal. All Rights Reserved.
+     FIND MY MONEY™ — Cloudflare Tunnel launchd agent (macOS)
+     Keeps the find-my-money tunnel running alongside the app.
+
+     INSTALL:
+       cp deploy/com.java1kind.findmoney-tunnel.plist ~/Library/LaunchAgents/
+       launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.java1kind.findmoney-tunnel.plist
+
+     REMOVE:
+       launchctl bootout gui/$(id -u)/com.java1kind.findmoney-tunnel
+       rm ~/Library/LaunchAgents/com.java1kind.findmoney-tunnel.plist
+
+     PREREQUISITE: tunnel credential file must exist at:
+       ~/.cloudflared/1d363f3a-0a00-465b-9541-12a2d02188ba.json
+     Obtain with: cloudflared tunnel token --cred-file ~/.cloudflared/1d363f3a-0a00-465b-9541-12a2d02188ba.json find-my-money
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.java1kind.findmoney-tunnel</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/local/bin/cloudflared</string>
+    <string>tunnel</string>
+    <string>--config</string>
+    <string>/Volumes/INTELLECTUAL-PROPERTY/Find-Money/find-my-money/deploy/cloudflare-tunnel.yml</string>
+    <string>run</string>
+    <string>find-my-money</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Volumes/INTELLECTUAL-PROPERTY/Find-Money/find-my-money</string>
+
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+    <key>Crashed</key>
+    <true/>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>ThrottleInterval</key>
+  <integer>15</integer>
+
+  <key>ProcessType</key>
+  <string>Background</string>
+
+  <key>StandardOutPath</key>
+  <string>/Volumes/INTELLECTUAL-PROPERTY/Find-Money/find-my-money/logs/tunnel.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Volumes/INTELLECTUAL-PROPERTY/Find-Money/find-my-money/logs/tunnel.log</string>
+</dict>
+</plist>
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->

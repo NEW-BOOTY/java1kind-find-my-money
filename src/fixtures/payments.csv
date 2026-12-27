@@ -1,0 +1,5 @@
+id,customer,amount,currency,date,status,method
+pay-2001,Test customer,123.45,NOK,2026-01-16,failed,card
+pay-2002,Acme AS,5000.00,NOK,2026-02-03,succeeded,card
+pay-2003,Nordic Cloud,499.00,NOK,2026-02-10,succeeded,card
+pay-2004,Nordic Cloud,499.00,NOK,2026-02-12,succeeded,card

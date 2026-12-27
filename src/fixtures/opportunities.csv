@@ -1,0 +1,2 @@
+id,customer,amount,currency,date,status,product
+opp-6001,Acme AS,25000.00,NOK,2026-01-20,quote_sent,Consulting

@@ -1,0 +1,6 @@
+id,vendor,product,amount,currency,period,status,seats,active_users,last_used_days_ago,category
+sub-V001,TrackSuite,ProjectTrackPro,120.00,USD,monthly,active,10,10,95,project_management
+sub-V002,CampBase,BaseCampClone,150.00,USD,monthly,active,15,12,5,project_management
+sub-V003,MarketPilot,MarketingPilot,500.00,USD,monthly,active,25,8,10,marketing
+sub-V004,SlackTeam,TeamMessenger,200.00,USD,monthly,active,20,19,1,communication
+sub-V005,ZoomComms,VideoConference,180.00,USD,monthly,active,10,9,2,communication

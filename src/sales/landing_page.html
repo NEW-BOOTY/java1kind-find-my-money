@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<!--
+  FIND MY MONEY™ — Marketing Landing Page
+  Status: DRAFT — do not deploy without explicit owner approval (CVR-001)
+  Copyright © Devin B. Royal. All Rights Reserved.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIND MY MONEY™ — Find where your business is leaving money on the table</title>
+<meta name="description" content="Connect your financial data, press one button, and get a ranked list of exactly where your money is going — overdue invoices, duplicate payments, unused subscriptions, and more.">
+<style>
+  :root {
+    --teal: #0b7a6e;
+    --teal-dark: #085f55;
+    --ink: #101828;
+    --muted: #667085;
+    --line: #e4e7ec;
+    --bg: #f7f7f5;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: var(--ink); background: var(--white); line-height: 1.6; }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Nav */
+  nav { background: var(--white); border-bottom: 1px solid var(--line);
+        padding: 16px 24px; display: flex; justify-content: space-between;
+        align-items: center; position: sticky; top: 0; z-index: 100; }
+  .nav-brand { font-size: 20px; font-weight: 800; letter-spacing: .5px; color: var(--ink); }
+  .nav-links { display: flex; gap: 24px; align-items: center; font-size: 14px; }
+  .nav-cta { background: var(--teal); color: #fff; padding: 9px 20px;
+             border-radius: 8px; font-weight: 700; font-size: 14px; }
+  .nav-cta:hover { background: var(--teal-dark); text-decoration: none; }
+
+  /* Hero */
+  .hero { background: linear-gradient(135deg, #0b7a6e 0%, #085f55 100%);
+          color: white; padding: 80px 24px 72px; text-align: center; }
+  .hero-tag { background: rgba(255,255,255,.15); display: inline-block;
+              padding: 6px 16px; border-radius: 999px; font-size: 13px;
+              font-weight: 600; letter-spacing: .5px; margin-bottom: 22px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 54px); font-weight: 800;
+             line-height: 1.15; max-width: 800px; margin: 0 auto 20px; }
+  .hero p { font-size: 19px; max-width: 600px; margin: 0 auto 36px;
+            opacity: .9; line-height: 1.6; }
+  .hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: white; color: var(--teal); padding: 16px 32px;
+                 border-radius: 10px; font-weight: 800; font-size: 17px;
+                 display: inline-block; }
+  .btn-primary:hover { background: #f0fdf9; text-decoration: none; }
+  .btn-secondary { background: transparent; color: white; padding: 16px 32px;
+                   border-radius: 10px; font-weight: 700; font-size: 17px;
+                   border: 2px solid rgba(255,255,255,.5); display: inline-block; }
+  .btn-secondary:hover { border-color: white; text-decoration: none; }
+  .hero-note { margin-top: 20px; font-size: 13px; opacity: .75; }
+
+  /* Sections */
+  section { padding: 72px 24px; }
+  .container { max-width: 1040px; margin: 0 auto; }
+  h2.section-title { font-size: clamp(26px, 3.5vw, 38px); font-weight: 800;
+                     text-align: center; margin-bottom: 12px; }
+  p.section-sub { text-align: center; color: var(--muted); font-size: 18px;
+                  max-width: 600px; margin: 0 auto 48px; }
+
+  /* Problem */
+  .problem { background: var(--bg); }
+  .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                  gap: 20px; margin-top: 40px; }
+  .problem-card { background: white; border: 1px solid var(--line); border-radius: 12px;
+                  padding: 22px; }
+  .problem-card .amount { font-size: 28px; font-weight: 800; color: #b42318; margin-bottom: 6px; }
+  .problem-card p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+  /* How it works */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+           gap: 32px; margin-top: 40px; }
+  .step { text-align: center; padding: 0 16px; }
+  .step-num { width: 52px; height: 52px; background: var(--teal); color: white;
+              border-radius: 50%; font-size: 22px; font-weight: 800; display: flex;
+              align-items: center; justify-content: center; margin: 0 auto 16px; }
+  .step h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+  .step p { color: var(--muted); font-size: 15px; }
+
+  /* Capabilities */
+  .capabilities { background: var(--bg); }
+  .cap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+              gap: 20px; }
+  .cap-card { background: white; border: 1px solid var(--line); border-radius: 12px;
+              padding: 22px 24px; }
+  .cap-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .cap-tag { display: inline-block; background: #ecfdf3; color: #027a48; font-size: 11px;
+             font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+             letter-spacing: .4px; text-transform: uppercase; }
+  .cap-tag.cost { background: #fef9ee; color: #92400e; }
+  .cap-tag.pricing { background: #eff6ff; color: #1d4ed8; }
+  .cap-card p { color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+  /* Validation */
+  .validation { text-align: center; }
+  .val-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+              gap: 16px; margin: 40px 0; }
+  .val-stat { border: 1px solid var(--line); border-radius: 12px; padding: 22px 16px; }
+  .val-stat .num { font-size: 34px; font-weight: 800; color: var(--teal); }
+  .val-stat .label { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+  .val-note { font-size: 13px; color: var(--muted); max-width: 680px; margin: 0 auto; }
+
+  /* Pricing */
+  .pricing { background: var(--bg); }
+  .price-card { background: white; border: 2px solid var(--teal); border-radius: 16px;
+                padding: 40px; max-width: 480px; margin: 40px auto 0; text-align: center; }
+  .price-badge { background: var(--teal); color: white; font-size: 12px; font-weight: 700;
+                 padding: 4px 14px; border-radius: 999px; display: inline-block; margin-bottom: 16px;
+                 letter-spacing: .5px; text-transform: uppercase; }
+  .price-amount { font-size: 52px; font-weight: 800; color: var(--teal); line-height: 1; }
+  .price-period { font-size: 18px; color: var(--muted); margin-bottom: 24px; }
+  .price-features { list-style: none; text-align: left; margin-bottom: 28px; }
+  .price-features li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .price-features li:last-child { border: none; }
+  .price-features li::before { content: "✓  "; color: var(--teal); font-weight: 700; }
+  .btn-get-started { background: var(--teal); color: white; display: block; padding: 16px;
+                     border-radius: 10px; font-weight: 800; font-size: 17px; margin-top: 4px; }
+  .btn-get-started:hover { background: var(--teal-dark); text-decoration: none; }
+  .price-note { font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+  /* Social proof placeholder */
+  .social { text-align: center; }
+  .social-note { background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+                 padding: 24px; max-width: 640px; margin: 0 auto; font-size: 15px;
+                 color: var(--muted); }
+
+  /* FAQ */
+  .faq { background: var(--bg); }
+  .faq-list { max-width: 720px; margin: 40px auto 0; }
+  .faq-item { background: white; border: 1px solid var(--line); border-radius: 10px;
+              padding: 20px 22px; margin-bottom: 12px; }
+  .faq-q { font-weight: 700; font-size: 16px; margin-bottom: 10px; }
+  .faq-a { color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+  /* CTA Section */
+  .final-cta { background: linear-gradient(135deg, #0b7a6e 0%, #085f55 100%);
+               color: white; text-align: center; padding: 80px 24px; }
+  .final-cta h2 { font-size: clamp(26px, 4vw, 42px); font-weight: 800; margin-bottom: 16px; }
+  .final-cta p { font-size: 18px; opacity: .9; max-width: 560px; margin: 0 auto 36px; }
+  .final-cta .btn-primary { font-size: 18px; padding: 18px 40px; }
+
+  /* Footer */
+  footer { background: var(--ink); color: #aab4c4; padding: 32px 24px; text-align: center;
+           font-size: 13px; }
+  footer a { color: #aab4c4; }
+  footer a:hover { color: white; }
+  .footer-links { margin-bottom: 12px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-brand">FIND MY MONEY™</div>
+  <div class="nav-links">
+    <a href="#how-it-works">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="https://findmoney.java1kind.xyz/login">Sign in</a>
+    <a href="https://findmoney.java1kind.xyz/register" class="nav-cta">Start 14-day free trial</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-tag">JAVA1KIND™ AI Business Operating System</div>
+  <h1>Find where your business is leaving money on the table.</h1>
+  <p>Connect your financial data, press one button, and get a ranked list of exactly where your money is going — with the source records to prove it.</p>
+  <div class="hero-ctas">
+    <a href="https://findmoney.java1kind.xyz/register" class="btn-primary">Start finding money →</a>
+    <a href="https://findmoney.java1kind.xyz/register" class="btn-secondary">Try it with sample data</a>
+  </div>
+  <p class="hero-note">14-day free trial, no credit card required · Cancel anytime</p>
+</section>
+
+<!-- Problem -->
+<section class="problem">
+  <div class="container">
+    <h2 class="section-title">Money is leaking from your business. Right now.</h2>
+    <p class="section-sub">Every month, typical service businesses lose revenue to problems hiding in plain sight — in their own financial data.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="amount">$14,500</div>
+        <p>Invoices 142 days past due — still on the books, never chased. The customer hasn't paid because nobody asked.</p>
+      </div>
+      <div class="problem-card">
+        <div class="amount">$2,400</div>
+        <p>Paid twice to the same vendor last month. Same amount, same name, 48 hours apart. Slipped through.</p>
+      </div>
+      <div class="problem-card">
+        <div class="amount">$10,800/yr</div>
+        <p>A CRM subscription with 5 seats that nobody has logged into in 120 days. Charged monthly. Invisible.</p>
+      </div>
+      <div class="problem-card">
+        <div class="amount">33%</div>
+        <p>A vendor's monthly charge rose 33% over 10 months. Never renegotiated. Nobody noticed until FIND MY MONEY ran.</p>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:24px;color:var(--muted);font-size:14px">Example — sample data: these findings are from a 12-month analysis of a synthetic US digital services business. Numbers vary by company.</p>
+  </div>
+</section>
+
+<!-- How it works -->
+<section id="how-it-works">
+  <div class="container">
+    <h2 class="section-title">Three steps. Under 15 minutes.</h2>
+    <p class="section-sub">No integration required. No consultant needed. Connect your data, press one button.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Connect your data</h3>
+        <p>Export a CSV from your accounting software — QuickBooks, Xero, FreshBooks, anything. Paste it into FIND MY MONEY. Takes 5 minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Press FIND MONEY</h3>
+        <p>The engine runs 15 profit detectors across your data. In under 60 seconds, you have a ranked list of findings with expected dollar values.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Act and verify</h3>
+        <p>Each finding shows the exact source records behind it. Take action, record the result, and verify it when the money arrives. Only confirmed recoveries count.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Capabilities -->
+<section class="capabilities">
+  <div class="container">
+    <h2 class="section-title">15 profit detectors. Every run.</h2>
+    <p class="section-sub">Automatically runs across your invoices, payments, expenses, subscriptions, leads, and contracts.</p>
+    <div class="cap-grid">
+      <div class="cap-card">
+        <span class="cap-tag">Revenue Recovery</span>
+        <h3>Overdue Invoices</h3>
+        <p>Every unpaid invoice, sorted by customer and days past due, with the exact amounts and dates.</p>
+      </div>
+      <div class="cap-card">
+        <span class="cap-tag">Revenue Recovery</span>
+        <h3>Failed & Duplicate Payments</h3>
+        <p>Payments that failed and were never retried. Duplicate payments to the same vendor within 30 days.</p>
+      </div>
+      <div class="cap-card">
+        <span class="cap-tag cost">Cost Savings</span>
+        <h3>Unused SaaS Subscriptions</h3>
+        <p>Active subscriptions with low seat utilization, high days-since-last-login, or under-30% usage rates.</p>
+      </div>
+      <div class="cap-card">
+        <span class="cap-tag cost">Cost Savings</span>
+        <h3>Vendor Price Creep</h3>
+        <p>Vendors whose monthly charges have increased over time — caught before they become significant.</p>
+      </div>
+      <div class="cap-card">
+        <span class="cap-tag pricing">Pricing Opportunities</span>
+        <h3>Low-Margin Customers</h3>
+        <p>Customers whose gross margin falls below your target — identified with the invoices and costs that prove it.</p>
+      </div>
+      <div class="cap-card">
+        <span class="cap-tag">Revenue Recovery</span>
+        <h3>Churn Risk & Pipeline</h3>
+        <p>Customers who've gone silent. Leads that weren't followed up. Quotes abandoned for 21+ days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Validation -->
+<section class="validation">
+  <div class="container">
+    <h2 class="section-title">Independently validated. Example — sample data.</h2>
+    <p class="section-sub">Tested against a full 12-month synthetic dataset for a US digital services business before launch.</p>
+    <div class="val-grid">
+      <div class="val-stat">
+        <div class="num">21</div>
+        <div class="label">Findings generated from one year of data</div>
+      </div>
+      <div class="val-stat">
+        <div class="num">$145K</div>
+        <div class="label">Expected value identified (example — sample data)</div>
+      </div>
+      <div class="val-stat">
+        <div class="num">100%</div>
+        <div class="label">Financial calculation accuracy</div>
+      </div>
+      <div class="val-stat">
+        <div class="num">92.3%</div>
+        <div class="label">Detector precision (findings that were expected)</div>
+      </div>
+      <div class="val-stat">
+        <div class="num">100%</div>
+        <div class="label">Evidence completeness (every finding has source records)</div>
+      </div>
+    </div>
+    <p class="val-note">Validation was performed on a synthetic dataset. Results in real deployments vary based on data quality, business type, and actual financial history. Expected values are estimates, not guarantees. Only independently verified recoveries count toward Verified Profit Created.</p>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="pricing">
+  <div class="container">
+    <h2 class="section-title">Simple, transparent pricing.</h2>
+    <p class="section-sub">One price. Everything included. Cancel anytime.</p>
+    <div class="price-card">
+      <div class="price-badge">Founding Customer Pilot</div>
+      <div class="price-amount">$128.05</div>
+      <div class="price-period">per month · first 90 days</div>
+      <ul class="price-features">
+        <li>One organization (unlimited users)</li>
+        <li>14-day free trial, no credit card required</li>
+        <li>Unlimited data connections</li>
+        <li>Unlimited FIND MONEY runs</li>
+        <li>All 15 profit detectors</li>
+        <li>Evidence verification workflow</li>
+        <li>Verified Profit Created tracking</li>
+        <li>Hash-chained audit log</li>
+        <li>Email support</li>
+        <li>Cancel anytime — no lock-in</li>
+      </ul>
+      <a href="https://findmoney.java1kind.xyz/register" class="btn-get-started">Get started now →</a>
+      <p class="price-note">Founding customer pricing. Limited pilot spots available. 14-day free trial, no credit card required. After the 90-day pilot, your subscription continues at $128.05/month unless cancelled — no surprise price change; any price change is announced 30 days in advance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <h2 class="section-title">Common questions.</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Do I need to connect to my accounting software?</div>
+        <div class="faq-a">No. You export a CSV from your accounting system — QuickBooks, Xero, FreshBooks, Wave, or anything else — and paste it in. There's no direct integration required to get started. Direct API connections for QuickBooks and Stripe are available for those who want them.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is my financial data secure?</div>
+        <div class="faq-a">Connector credentials and uploaded files are encrypted at rest. Database files are access-restricted. Data is encrypted in transit via HTTPS, and only you can access your data. It's never shared with other users or third parties. FIND MY MONEY only reads your data — it cannot write to or modify any connected financial system. Every access is logged in a tamper-evident audit trail.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if a finding is wrong?</div>
+        <div class="faq-a">Every finding shows the exact source records behind it. If a finding is incorrect, you'll see why immediately and can dismiss it. The system is designed so every recommendation is provable — or clearly disprovable — from your own data.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Are the dollar amounts guaranteed?</div>
+        <div class="faq-a">No. Expected values are estimates based on conservative recovery-rate assumptions (55% for overdue invoices, 90% for duplicate payments, etc.). Actual recovery depends on your actions. That's why the verification workflow exists — only amounts you independently confirm count toward Verified Profit Created.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can my bookkeeper or team use this?</div>
+        <div class="faq-a">Yes. Invite team members under the Team section. Bookkeepers and accountants can connect and analyze data for you. Each organization has role-based access control — members, admins, and owners.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta">
+  <div class="container">
+    <h2>Start finding your money.</h2>
+    <p>Create your account in 2 minutes. Connect your first data source. Run FIND MONEY.</p>
+    <a href="https://findmoney.java1kind.xyz/register" class="btn-primary">Create your free account →</a>
+    <p style="margin-top:16px;font-size:14px;opacity:.75">$128.05/month pilot · 14-day free trial, no credit card required · Cancel anytime</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-links">
+    <a href="https://findmoney.java1kind.xyz/terms">Terms of Service</a>
+    <a href="https://findmoney.java1kind.xyz/privacy">Privacy Policy</a>
+    <a href="https://findmoney.java1kind.xyz/login">Sign in</a>
+    <a href="https://findmoney.java1kind.xyz/register">Create account</a>
+    <a href="mailto:hello@java1kind.xyz">Contact</a>
+  </div>
+  <p>FIND MY MONEY™ is a <strong>JAVA1KIND™</strong> product.</p>
+  <p style="margin-top:8px">Copyright © Devin B. Royal. All Rights Reserved.</p>
+  <p style="margin-top:8px;font-size:11px;color:#667085">Expected values are estimates based on recovery-rate assumptions and are not guarantees of financial recovery. Only independently verified results count toward Verified Profit Created.</p>
+</footer>
+
+</body>
+</html>

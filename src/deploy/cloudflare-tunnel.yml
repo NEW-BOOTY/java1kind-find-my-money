@@ -1,0 +1,24 @@
+# FIND MY MONEY™ — Cloudflare Tunnel configuration
+# Tunnel: find-my-money (1d363f3a-0a00-465b-9541-12a2d02188ba)
+# Target: https://findmoney.java1kind.xyz
+#
+# Copyright © Devin B. Royal. All Rights Reserved.
+
+tunnel: 1d363f3a-0a00-465b-9541-12a2d02188ba
+credentials-file: /Users/iamavirtualmachine/.cloudflared/1d363f3a-0a00-465b-9541-12a2d02188ba.json
+
+ingress:
+  # Primary: FIND MY MONEY application
+  - hostname: findmoney.java1kind.xyz
+    service: http://127.0.0.1:3000
+    originRequest:
+      # Do not verify origin TLS — app binds to loopback over HTTP only
+      noTLSVerify: true
+      connectTimeout: 10s
+      tcpKeepAlive: 30s
+      keepAliveTimeout: 90s
+      keepAliveConnections: 100
+      httpHostHeader: "findmoney.java1kind.xyz"
+
+  # Catch-all: reject everything else
+  - service: http_status:404

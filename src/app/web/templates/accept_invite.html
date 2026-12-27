@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Accept invitation — FIND MY MONEY™{% endblock %}
+{% block body %}
+<div class="auth-card">
+  <h1 class="logo">FIND MY MONEY™</h1>
+  {% if error %}
+    <div class="error">{{ error }}</div>
+    <p class="muted" style="text-align:center;margin-top:16px"><a href="/login">Go to sign in</a></p>
+  {% else %}
+    <p class="tagline">You've been invited to join <strong>{{ org_name }}</strong>.</p>
+    {% if existing_user %}
+      <p>You already have an account. Sign in to accept the invitation.</p>
+      <form method="post" action="/accept-invite">
+        <input type="hidden" name="token" value="{{ token }}">
+        <label>Email</label>
+        <input type="email" name="email" value="{{ invite_email }}" required autocomplete="username">
+        <label>Password</label>
+        <input type="password" name="password" required autocomplete="current-password">
+        <button class="btn" type="submit">Sign in and join {{ org_name }}</button>
+      </form>
+    {% else %}
+      <p>Create your account to join <strong>{{ org_name }}</strong>.</p>
+      <form method="post" action="/accept-invite">
+        <input type="hidden" name="token" value="{{ token }}">
+        <label>Your name</label>
+        <input type="text" name="display_name" required autocomplete="name">
+        <label>Email</label>
+        <input type="email" name="email" value="{{ invite_email }}" required autocomplete="username">
+        <label>Password (min. 10 characters)</label>
+        <input type="password" name="password" required autocomplete="new-password">
+        <button class="btn" type="submit">Create account and join {{ org_name }}</button>
+      </form>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

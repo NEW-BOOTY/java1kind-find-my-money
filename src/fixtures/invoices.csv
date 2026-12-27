@@ -1,0 +1,10 @@
+id,customer,amount,currency,date,due_date,status,product,cost_amount
+inv-1001,Test customer,123.45,NOK,2026-01-01,2026-01-15,unpaid,Consulting,
+inv-1002,Acme AS,5000.00,NOK,2026-01-05,2026-02-04,paid,Consulting,3000.00
+inv-1003,Acme AS,5200.00,NOK,2026-02-05,2026-03-07,paid,Consulting,3100.00
+inv-1004,Acme AS,5400.00,NOK,2026-03-05,2026-04-04,paid,Support,3200.00
+inv-1005,Budget Bygg AS,2000.00,NOK,2026-01-10,2026-02-09,paid,Consulting,1900.00
+inv-1006,Budget Bygg AS,2000.00,NOK,2026-02-10,2026-03-12,paid,Consulting,1900.00
+inv-1007,Old Friend AS,3000.00,NOK,2025-06-01,2025-07-01,paid,Consulting,1500.00
+inv-1008,Old Friend AS,3000.00,NOK,2025-07-01,2025-07-31,paid,Consulting,1500.00
+inv-1009,Old Friend AS,3000.00,NOK,2025-08-01,2025-08-31,paid,Consulting,1500.00

@@ -1,0 +1,5 @@
+id,company,value,currency,status,date,last_touch_date
+lead-V001,PinecrestRetail,18000.00,USD,new,2025-11-15,2025-11-15
+lead-V002,BluewaterConsulting,12500.00,USD,unanswered,2025-11-20,2025-11-20
+lead-V003,Summit Healthcare,45000.00,USD,converted,2025-09-01,2025-10-15
+lead-V004,RiverSide Gym,8000.00,USD,lost,2025-08-01,2025-09-01

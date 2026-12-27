@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Billing — FIND MY MONEY™{% endblock %}
+{% block body %}
+<h1 class="logo">FIND MY MONEY™</h1>
+<div class="sub">JAVA1KIND™ · {{ user.display_name or user.email }} · <a href="/dashboard?org={{ org.id }}">Dashboard</a> · <a href="/connections?org={{ org.id }}">Connections</a> · <a href="/team?org={{ org.id }}">Team</a> · <a href="/account?org={{ org.id }}">Account</a> ·
+<a href="/guide?org={{ org.id }}">Guide</a> ·
+<form method="post" action="/logout" style="display:inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button style="background:none;border:0;color:var(--teal);cursor:pointer;font-size:14px;padding:0" type="submit">Sign out</button></form>
+</div>
+<div class="tagline">Billing — {{ org.name }}</div>
+{% if flash %}<div class="flash">{{ flash }}</div>{% endif %}
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+{% if sub and sub.status in ('active', 'trialing') %}
+<div class="card" style="max-width:520px">
+  <h2 style="color:var(--teal)">✓ Subscription active</h2>
+  <p>Your <strong>FIND MY MONEY™ Pilot</strong> subscription is <strong>{{ sub.status }}</strong>.</p>
+  {% if sub.current_period_end %}
+  <p class="muted">Current period ends: {{ sub.current_period_end | fmt_ts }}</p>
+  {% endif %}
+  {% if sub.cancel_at_period_end %}
+  <div class="error">Your subscription is set to cancel at the end of the current period.</div>
+  {% endif %}
+  <form method="post" action="/billing/portal" style="margin-top:16px">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="org" value="{{ org.id }}">
+    <button class="btn small" type="submit">Manage subscription →</button>
+  </form>
+  <p class="muted" style="margin-top:10px">Update payment method, download invoices, or cancel — all through the secure Stripe customer portal.</p>
+</div>
+
+{% elif sub and sub.status == 'past_due' %}
+<div class="card" style="max-width:520px;border-color:#fecdca">
+  <h2 style="color:#b42318">Payment past due</h2>
+  <p>Your last payment failed. Please update your payment method to continue using FIND MY MONEY™.</p>
+  <form method="post" action="/billing/portal" style="margin-top:16px">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="org" value="{{ org.id }}">
+    <button class="btn small" style="background:#b42318" type="submit">Update payment method →</button>
+  </form>
+</div>
+
+{% elif sub and sub.status == 'canceled' %}
+<div class="card" style="max-width:520px">
+  <h2>Subscription cancelled</h2>
+  <p>Your subscription ended. Resubscribe to continue running FIND MONEY analyses.</p>
+  {% if configured %}
+  <form method="post" action="/billing/checkout" style="margin-top:16px">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="org" value="{{ org.id }}">
+    <button class="btn" type="submit">Resubscribe — $128/month →</button>
+  </form>
+  {% endif %}
+</div>
+
+{% else %}
+<div class="card" style="max-width:520px">
+  <h2>Start your pilot subscription</h2>
+  <p>FIND MY MONEY™ Pilot — <strong>$128/month</strong></p>
+  <ul style="margin:14px 0 20px;padding-left:20px;font-size:15px;line-height:2">
+    <li>One organization, unlimited users</li>
+    <li>Unlimited data connections and FIND MONEY runs</li>
+    <li>All 15 profit detectors</li>
+    <li>Evidence verification workflow</li>
+    <li>Audit trail and Verified Profit Created tracking</li>
+    <li>Cancel anytime — no long-term commitment</li>
+  </ul>
+  {% if configured %}
+  <form method="post" action="/billing/checkout">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="org" value="{{ org.id }}">
+    <button class="btn" type="submit">Subscribe — $128/month →</button>
+  </form>
+  <p class="muted" style="margin-top:10px;font-size:13px">Secure payment via Stripe. Cancel anytime.</p>
+  {% else %}
+  <div style="background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:8px">
+    <p class="muted">Online billing is coming soon. To subscribe now, email <a href="mailto:hello@java1kind.xyz">hello@java1kind.xyz</a> — we'll send a Stripe payment link directly.</p>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="card" style="max-width:520px;margin-top:18px">
+  <h2>Questions about billing?</h2>
+  <p class="muted">Email <a href="mailto:hello@java1kind.xyz">hello@java1kind.xyz</a> — responses within one business day.</p>
+</div>
+{% endblock %}

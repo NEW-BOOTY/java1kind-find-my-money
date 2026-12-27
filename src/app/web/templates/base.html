@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}FIND MY MONEY™{% endblock %}</title>
+<style>
+  :root { --ink:#101828; --muted:#667085; --line:#e4e7ec; --teal:#0b7a6e; --bg:#f7f7f5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1.logo { font-size: 30px; letter-spacing: .5px; margin: 0 0 4px; font-weight: 800; }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+  .sub a { color: var(--teal); }
+  .tagline { font-size: 16px; margin: 10px 0 22px; }
+  label { font-size: 14px; margin-right: 8px; }
+  select, input[type=text], input[type=email], input[type=password], input[type=number], textarea {
+    font-size: 14px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background:#fff; }
+  .btn { background: var(--teal); color: #fff; border: 0; border-radius: 9px;
+         padding: 13px 26px; font-size: 16px; font-weight: 700; letter-spacing: .6px; cursor: pointer; }
+  .btn.small { padding: 7px 14px; font-size: 13px; border-radius: 7px; }
+  .btn.grey { background: #eaecf0; color: var(--ink); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 22px 0 8px; }
+  .tile { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; min-height: 96px; }
+  .tile .k { color: var(--muted); font-size: 13.5px; margin-bottom: 6px; }
+  .tile .v { font-size: 27px; font-weight: 800; }
+  .tile .note { font-size: 13.5px; margin-top: 8px; line-height: 1.45; }
+  .muted { color: var(--muted); font-size: 13.5px; }
+  .detector-note { color: var(--muted); font-size: 13px; margin: 14px 0; line-height: 1.5; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 16px 0; }
+  .card h2 { margin-top: 0; font-size: 20px; }
+  pre.json { background: #fcfcfd; border: 1px solid var(--line); border-radius: 8px;
+             padding: 12px; overflow-x: auto; font-size: 12.5px; line-height: 1.5; }
+  .rec { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 14px 0; }
+  .rec h3 { margin: 0 0 4px; font-size: 16.5px; }
+  .chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px;
+          padding: 3px 10px; font-size: 12.5px; color: var(--muted); margin: 6px 6px 0 0; background:#fcfcfd; }
+  .actions { margin-top: 8px; font-size: 13.5px; }
+  .actions a { color: var(--teal); margin-right: 14px; }
+  .actions form { display: inline; }
+  .actions button.link { background:none; border:0; color: var(--teal); cursor:pointer;
+                         font-size: 13.5px; padding:0; margin-right: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  .flash { background: #ecfdf3; border: 1px solid #a6f4c5; color: #027a48; border-radius: 8px; padding: 10px 12px; margin: 12px 0; }
+  .error { background: #fef3f2; border: 1px solid #fecdca; color: #b42318; border-radius: 8px; padding: 10px 12px; margin: 12px 0; }
+  footer { color: var(--muted); font-size: 13px; line-height: 1.55; margin-top: 26px; }
+  .auth-card { max-width: 420px; margin: 70px auto; background:#fff; border:1px solid var(--line);
+               border-radius: 12px; padding: 28px; }
+  .auth-card input { width: 100%; margin: 6px 0 14px; }
+  .auth-card .btn { width: 100%; }
+</style>
+</head>
+<body>
+<div class="wrap">
+{% block body %}{% endblock %}
+</div>
+</body>
+</html>

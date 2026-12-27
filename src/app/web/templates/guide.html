@@ -1,0 +1,238 @@
+<!--
+  FIND MY MONEY™ — How to Use guide (in-app, after sign-up)
+  Adapted from "How to Use FIND MY MONEY — Complete Guide" (PDF),
+  corrected to match the live v1.1.1 UI and detector code.
+  Copyright © 2026 Devin B. Royal. All Rights Reserved.
+-->
+{% extends "base.html" %}
+{% block title %}How to Use FIND MY MONEY™ — Guide{% endblock %}
+{% block body %}
+<h1 class="logo">FIND MY MONEY™</h1>
+<div class="sub">JAVA1KIND™ · {{ user.display_name or user.email }} · <a href="/dashboard?org={{ org.id }}">Dashboard</a> · <a href="/connections?org={{ org.id }}">Connections</a> · <a href="/results?org={{ org.id }}">Results</a> · <a href="/reconciliation?org={{ org.id }}">Reconciliation</a> · <a href="/team?org={{ org.id }}">Team</a> · <a href="/account?org={{ org.id }}">Account</a> · <a href="/billing?org={{ org.id }}">Billing</a> ·
+<form method="post" action="/logout" style="display:inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link" style="background:none;border:0;color:var(--teal);cursor:pointer;font-size:14px;padding:0" type="submit">Sign out</button></form>
+</div>
+<div class="tagline">How to use FIND MY MONEY™ — read this once, find money every month.</div>
+
+{% if flash %}<div class="flash">{{ flash }}</div>{% endif %}
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<div class="card">
+  <h2>Start here — the 5 steps</h2>
+  <p>You already have an account, so Step 1 is done. Most first-time users finish Steps 2–4 in about 15 minutes.</p>
+  <ol style="line-height:1.9;font-size:15px">
+    <li><strong>Export</strong> your data from your accounting software as CSV — start with invoices.</li>
+    <li><strong>Connect</strong> it on the <a href="/connections?org={{ org.id }}">Connections</a> page.</li>
+    <li><strong>Press FIND MONEY</strong> on your <a href="/dashboard?org={{ org.id }}">Dashboard</a>.</li>
+    <li><strong>Read your findings</strong> — ranked most money first — and check the evidence.</li>
+    <li><strong>Act, claim, then verify</strong> when the money actually arrives, on the <a href="/results?org={{ org.id }}">Results</a> page.</li>
+  </ol>
+  <p><a class="btn small" href="/guide/pdf">Download the complete guide (PDF)</a></p>
+  <p class="muted">FIND MY MONEY™ only <em>reads</em> your financial records. It cannot move money, make payments, cancel subscriptions, or change anything in your accounting system. It tells you what to do — then you do it.</p>
+</div>
+
+<div class="card">
+  <h2>What it is, in plain English</h2>
+  <p>FIND MY MONEY™ is like having a financial detective look through your business's money records and report back: “Here's exactly where your money is going — and here's what you can do about it.”</p>
+  <p>It looks for things like customers who owe you money but haven't paid, bills you may have paid twice, software subscriptions nobody is using, vendors who raised their prices, and leads or quotes you never followed up on. You get a list ranked from most important to least, with the dollar amount at stake for each one.</p>
+  <p class="muted"><strong>Illustrative example:</strong> a business connects 12 months of data and gets 21 findings worth a combined $145,122 in expected opportunities — the biggest being a software subscription with 5 seats nobody had logged into in 120 days, costing $10,800 a year. Your results will depend on your own data.</p>
+  <h3 style="margin-bottom:6px">Who it helps</h3>
+  <table>
+    <tr><th style="width:28%">If you are…</th><th>It helps you…</th></tr>
+    <tr><td>A small business owner</td><td>Find invoices you forgot to chase, subscriptions you forgot to cancel, and vendors who raised prices without asking.</td></tr>
+    <tr><td>A bookkeeper</td><td>Deliver a monthly profit-audit report to every client in minutes — go from “clean books” to “here's what we found this month.”</td></tr>
+    <tr><td>A fractional CFO</td><td>Automate the financial review that normally takes hours, and walk into client calls with findings backed by source records.</td></tr>
+    <tr><td>A digital agency owner</td><td>Find clients who haven't paid, tools the team stopped using, and quotes you sent but never followed up on.</td></tr>
+    <tr><td>An accountant or CPA</td><td>Add a monthly advisory service that creates value beyond tax season.</td></tr>
+  </table>
+  <p class="muted">It works best with at least a few months of records. Even 3 months of invoices will produce useful results — the more data you connect, the more it finds.</p>
+</div>
+
+<div class="card">
+  <h2>Step 1 — Export your data</h2>
+  <p>A <strong>CSV file</strong> is just a spreadsheet in a universal format any software can read. Exporting your invoices as CSV translates your records into a language FIND MY MONEY™ can understand.</p>
+  <table>
+    <tr><th>Data type</th><th>What it's for</th><th>Priority</th></tr>
+    <tr><td>Invoices</td><td>Bills you sent to customers</td><td><strong>Start here</strong></td></tr>
+    <tr><td>Payments received</td><td>Money customers paid you</td><td><strong>Start here</strong></td></tr>
+    <tr><td>Expenses</td><td>Bills you paid to vendors</td><td>Very useful</td></tr>
+    <tr><td>Subscriptions</td><td>Monthly software / tool payments</td><td>Very useful</td></tr>
+    <tr><td>Leads</td><td>Potential customers in your pipeline</td><td>Optional</td></tr>
+    <tr><td>Contracts</td><td>Signed agreements with clients</td><td>Optional</td></tr>
+  </table>
+  <p class="muted">Feeling overwhelmed? Just export your invoices first. That alone can surface overdue payments, low-margin customers, and revenue trends. You can add more data types later.</p>
+  <h3>QuickBooks Online</h3>
+  <ol style="line-height:1.8">
+    <li>Click <strong>Reports</strong> in the left sidebar.</li>
+    <li>Search for <strong>“Invoice List”</strong> and open it.</li>
+    <li>Set the date range to <strong>Last 12 months</strong> (or This year).</li>
+    <li>Click the export / download icon (top right) and choose <strong>Export to CSV</strong>.</li>
+    <li>Save the file somewhere you can find it, like your Desktop.</li>
+  </ol>
+  <h3>Xero</h3>
+  <ol style="line-height:1.8">
+    <li>Go to <strong>Accounting → Reports</strong> — “Accounts Receivable” for invoices, “Account Transactions” for payments.</li>
+    <li>Set the date range to the last 12 months.</li>
+    <li>Click <strong>Export</strong> and choose CSV format.</li>
+  </ol>
+  <h3>FreshBooks, Wave, or anything else</h3>
+  <ol style="line-height:1.8">
+    <li>Look for <strong>Reports</strong> or <strong>Export</strong> — almost every accounting app has one, in Reports or Settings.</li>
+    <li>Find the report that lists your invoices or transactions.</li>
+    <li>Download as <strong>CSV</strong> (preferred).</li>
+  </ol>
+  <p class="muted">No accounting software? A spreadsheet is fine — save it as .csv (File → Save As → CSV). As long as it has columns like customer name, amount, date, and status, FIND MY MONEY™ can work with it.</p>
+</div>
+
+<div class="card">
+  <h2>Step 2 — Connect your data</h2>
+  <p>Go to <a href="/connections?org={{ org.id }}"><strong>Connections</strong></a>. This takes about 3 minutes per file.</p>
+  <ol style="line-height:1.8">
+    <li>In the <strong>“Add a CSV source”</strong> card, type a descriptive <strong>Name</strong> — e.g. <em>QuickBooks Invoices 2025</em>.</li>
+    <li>Choose the <strong>Record kind</strong> that matches your file: invoice, payment, expense, customer, vendor, product, subscription, lead, opportunity, or contract.</li>
+    <li>Open your CSV file (Notepad, TextEdit, or Excel), select all (Ctrl+A / Cmd+A), and copy (Ctrl+C / Cmd+C).</li>
+    <li>Paste it into the large text box.</li>
+    <li>Click <strong>“Add CSV source.”</strong></li>
+  </ol>
+  <p><strong>You'll know it worked when…</strong> your source appears under “Connected sources.” Its status will show as never synced at first — that's fine; it syncs when you press FIND MONEY (you can also use “Sync now” on that row).</p>
+  <p class="muted">Add one connection per data type — one for invoices, one for payments, one for expenses, and so on. The more you add, the more findings you get. There is also an “Add an HTTP / provider source” card on the same page for pulling a JSON ledger from an HTTPS endpoint (QuickBooks, Stripe, HubSpot, Microsoft 365, and Xero payload shapes are translated by built-in mappers).</p>
+</div>
+
+<div class="card">
+  <h2>Step 3 — Press FIND MONEY</h2>
+  <ol style="line-height:1.8">
+    <li>Go to your <a href="/dashboard?org={{ org.id }}"><strong>Dashboard</strong></a>.</li>
+    <li>Check the <strong>Organization</strong> and <strong>Accounting source</strong> selectors at the top are the ones you want.</li>
+    <li>Click the big <strong>FIND MONEY</strong> button.</li>
+    <li>Wait while the system reads your connected data, builds a “money graph” of how money flows through your business, runs all 15 profit detectors, ranks the findings by expected dollar value, and writes an executive summary of the top actions.</li>
+    <li>When it finishes, the tiles at the top show dollar amounts and your findings appear under “Top recommendations.”</li>
+  </ol>
+  <p class="muted">Before your first run the tiles show all zeros — that's normal; your data hasn't been analyzed yet.</p>
+</div>
+
+<div class="card">
+  <h2>Step 4 — Read your findings</h2>
+  <p>Findings are listed in order of importance — most money first. Each one shows a title, the expected value, the amount at stake, a confidence level, an effort score, and an estimate of days to value.</p>
+  <table>
+    <tr><th style="width:28%">Tile</th><th>What it means</th></tr>
+    <tr><td>Money Found (expected)</td><td>Total estimated value of all findings added together — the headline number.</td></tr>
+    <tr><td>Revenue Recovery</td><td>Money owed to you — overdue invoices, failed payments, stale leads.</td></tr>
+    <tr><td>Cost Savings</td><td>Money you're wasting — duplicate payments, unused subscriptions, vendor overcharges.</td></tr>
+    <tr><td>Pricing Opportunities</td><td>Customers or products where your pricing is too low for the work you're doing.</td></tr>
+    <tr><td>Claimed results (unverified)</td><td>Results you've said you're working on, but haven't confirmed with evidence yet.</td></tr>
+    <tr><td>Verified Profit Created</td><td>Money you've actually recovered and confirmed with proof. The only number that counts as real recovered profit.</td></tr>
+  </table>
+  <p><strong>How to read a finding:</strong> “Collect overdue invoices from Beta LLC — $7,975 expected” means Beta LLC owes $14,500 (the amount at stake), and the system estimates you'll recover $7,975 — 55% of what's owed, a conservative recovery assumption for overdue invoices.</p>
+  <p class="muted"><strong>Confidence:</strong> High = the evidence is very clear. Medium = some interpretation involved. Low = less certain.<br>
+  <strong>Effort:</strong> 1 = easy (send one email). 2 = moderate (a call or a meeting). 3 = harder (renegotiate a contract).<br>
+  <strong>Tip:</strong> start with Effort 1 findings. An overdue invoice that takes one email should come before renegotiating a vendor contract, even if the contract is worth more.</p>
+</div>
+
+<div class="card">
+  <h2>Step 5 — Look at the evidence</h2>
+  <p>Every finding is backed by real records. Click <strong>“Show evidence”</strong> on any finding to see the exact invoices, payments, or subscriptions behind it — invoice numbers, amounts, due dates, and how many days overdue. You can also click “Inspect” next to a source record to see that record on its own.</p>
+  <p>Use it in the conversation: when you call a customer about an overdue invoice, you can say “I'm calling about invoice INV-2025-047 for $8,500 — it was due September 9th and is now 98 days past due,” instead of guessing.</p>
+  <p class="muted">If a finding looks wrong: check the evidence first. If it's truly not relevant, click <strong>Dismiss</strong> — it will be removed from your list. Don't dismiss too quickly; some findings look surprising at first and turn out to be real.</p>
+</div>
+
+<div class="card">
+  <h2>Step 6 — Take action, then record a claimed result</h2>
+  <ol style="line-height:1.8">
+    <li><strong>Take real action first</strong> — send the email, make the call, cancel the subscription, have the conversation. Do the actual thing in the real world first.</li>
+    <li>Come back to the finding on your Dashboard and find the <strong>“Record claimed result”</strong> form under it.</li>
+    <li>Enter the <strong>amount</strong> you expect to recover — the full expected value, or a smaller amount based on what was agreed.</li>
+    <li>Write a brief, specific <strong>note</strong> — e.g. “Called Beta LLC accounts payable. Spoke with Sarah. They confirmed both invoices. Payment expected by Friday.”</li>
+    <li>Click <strong>“Record claimed result.”</strong> The result now appears on your <a href="/results?org={{ org.id }}">Results</a> page as <em>unverified</em>.</li>
+  </ol>
+  <p class="muted">Why “unverified” and not just “done”? Claiming means you <em>expect</em> the money. Verifying means it <em>actually arrived</em>. A promise to pay is not money in the bank — only verified amounts count toward Verified Profit Created.</p>
+</div>
+
+<div class="card">
+  <h2>Step 7 — Verify the result when the money arrives</h2>
+  <ol style="line-height:1.8">
+    <li>Confirm the money has actually been received — a bank deposit, a payment confirmation, or an entry in your accounting software.</li>
+    <li>Go to <a href="/results?org={{ org.id }}"><strong>Results</strong></a> in the navigation.</li>
+    <li>Find the unverified result, write an <strong>evidence note</strong> describing the proof — e.g. “Bank statement Nov 15 — ACH payment $7,975 received from Beta LLC. Reference ACH-99321.” The more specific, the better.</li>
+    <li>Click <strong>Verify</strong>. The amount now counts toward Verified Profit Created.</li>
+  </ol>
+  <p class="muted">If the money never came — the customer can't pay, or the subscription was already cancelled — click <strong>Reject</strong> instead and enter a reason. That keeps your records honest. (Verifying and rejecting require an Admin role in the organization.)</p>
+</div>
+
+<div class="card">
+  <h2>What all 15 detectors look for</h2>
+  <p>All 15 run automatically every time you press FIND MONEY. The recovery estimate is the share of the amount at stake the system conservatively expects you to recover.</p>
+  <h3>Revenue Recovery — money owed to you</h3>
+  <table>
+    <tr><th style="width:26%">Detector</th><th>What it finds</th><th style="width:16%">Estimate</th></tr>
+    <tr><td>Overdue Invoices</td><td>Every unpaid invoice past its due date, grouped by customer — who owes how much, and for how long.</td><td>55%</td></tr>
+    <tr><td>Failed Payments</td><td>Payment attempts that failed (declined cards, bounced payments) and were never successfully retried.</td><td>45%</td></tr>
+    <tr><td>Missed Leads</td><td>Sales leads sitting without a response for more than 7 days. Leads go cold fast.</td><td>20%</td></tr>
+    <tr><td>Abandoned Quotes</td><td>Proposals and quotes sent more than 21 days ago with no response or decision.</td><td>30%</td></tr>
+    <tr><td>Churn Risk Customers</td><td>Good customers who have gone silent — no invoices for 90+ days after a consistent history.</td><td>40%</td></tr>
+    <tr><td>Revenue Decline</td><td>Monthly revenue down 15% or more versus the previous quarter's average — an early warning signal.</td><td>30%</td></tr>
+    <tr><td>Cashflow Risk</td><td>Overdue invoices making up 40% or more of total outstanding receivables — cash is about to get tight.</td><td>30%</td></tr>
+  </table>
+  <h3>Cost Savings — money going out the door</h3>
+  <table>
+    <tr><th style="width:26%">Detector</th><th>What it finds</th><th style="width:16%">Estimate</th></tr>
+    <tr><td>Duplicate Payments</td><td>The same vendor paid the same amount twice within 30 days — a common, very recoverable accounting error.</td><td>90%</td></tr>
+    <tr><td>Vendor Price Creep</td><td>Vendors whose average charges rose 8% or more between the first and last months in your data.</td><td>60%</td></tr>
+    <tr><td>Unused SaaS Subscriptions</td><td>Subscriptions with unused seats, no logins for 60+ days, or usage under 30%.</td><td>80%</td></tr>
+    <tr><td>Duplicate Software</td><td>Two tools that do the same job, both active at once — e.g. two project management apps.</td><td>70%</td></tr>
+  </table>
+  <h3>Pricing &amp; Growth — more from what you already have</h3>
+  <table>
+    <tr><th style="width:26%">Detector</th><th>What it finds</th><th style="width:16%">Estimate</th></tr>
+    <tr><td>Low-Margin Customers</td><td>Customers where the work costs almost as much as they pay you.</td><td>35%</td></tr>
+    <tr><td>Low-Margin Products</td><td>Products or services priced too low relative to their cost.</td><td>35%</td></tr>
+    <tr><td>Renewals Due</td><td>Contracts expiring within the next 45 days — an unworked renewal is a coin flip on keeping the client.</td><td>50%</td></tr>
+    <tr><td>Upsell / Cross-Sell</td><td>Customers who buy one thing from you but nothing in a related category you already offer.</td><td>25%</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Frequently asked questions</h2>
+  <h3>Can FIND MY MONEY™ move my money or change my accounts?</h3>
+  <p>No. It is a read-only analysis tool. It reads your data and tells you what it found. You take every real action yourself — calls, emails, cancellations, refund requests.</p>
+  <h3>Is my financial data safe?</h3>
+  <p>Each organization's data is isolated from every other organization — no user can access another organization's data. Your data is used only to run your analysis, is never sold, and is never shared with third parties except as required by law. Every action in the system is recorded in an audit log. See the <a href="/privacy">Privacy Policy</a> for the full details.</p>
+  <h3>What if I don't have QuickBooks or Xero?</h3>
+  <p>Any spreadsheet works. Save it as a .csv (File → Save As → CSV) and paste it in on the Connections page, as long as it has columns like customer name, amount, date, and status.</p>
+  <h3>How often should I run FIND MONEY?</h3>
+  <p>Once a month is the sweet spot. New overdue invoices accumulate, payments fail, and subscriptions change. A monthly run takes about 15 minutes: export, paste, run, review.</p>
+  <h3>What if the dollar amounts seem too high?</h3>
+  <p>They are estimates, not guarantees. “Expected value” is the amount at stake multiplied by a conservative recovery rate — for overdue invoices, 55%. Some months you'll do better, some worse. That's why the Verify step exists: only money that actually arrives counts.</p>
+  <h3>What does “insufficient evidence” mean?</h3>
+  <p>Some detectors need a specific data type. If you haven't connected subscription data, the Unused SaaS detector will report insufficient evidence. That's not an error — it's the system being honest that it doesn't have enough information. Connect more data types to unlock more detectors. Notes like this appear under the tiles on your Dashboard after a run.</p>
+  <h3>Can I add my bookkeeper or accountant?</h3>
+  <p>Yes. Go to <a href="/team?org={{ org.id }}">Team</a>, enter their email, and choose a role — Member (can view and claim results) or Admin (can also sync connections and verify results). They'll get an invitation link to join your organization.</p>
+  <h3>How do I cancel my subscription?</h3>
+  <p>Go to <a href="/billing?org={{ org.id }}">Billing</a> and click “Manage subscription” — that opens the secure Stripe portal where you can cancel, update your payment method, or download invoices. If you cancel, you keep access until the end of the billing period.</p>
+</div>
+
+<div class="card">
+  <h2>Glossary</h2>
+  <table>
+    <tr><th style="width:26%">Term</th><th>What it means</th></tr>
+    <tr><td>Amount at Stake</td><td>The raw dollar amount in the records behind a finding — e.g. the total unpaid amount, or a subscription's annual cost.</td></tr>
+    <tr><td>Expected Value</td><td>Amount at Stake × Recovery Rate. A conservative estimate of what you're likely to actually recover.</td></tr>
+    <tr><td>Recovery Rate</td><td>The percentage of the amount at stake estimated as recoverable — 55% for overdue invoices, 90% for duplicate payments, 80% for unused SaaS, and so on.</td></tr>
+    <tr><td>Confidence</td><td>How certain the system is: High = very clear evidence, Medium = likely but needs confirmation, Low = possible but less certain.</td></tr>
+    <tr><td>Effort (1 / 2 / 3)</td><td>How much work acting takes: 1 = one email or call, 2 = a meeting or negotiation, 3 = a complex, multi-step process.</td></tr>
+    <tr><td>Days to Value</td><td>How quickly you can expect results after acting — e.g. about 7 days for cancelling a subscription, 14 for chasing a payment, 30 for renegotiating a vendor.</td></tr>
+    <tr><td>Evidence / Source Records</td><td>The specific invoices, payments, subscriptions, or expense records behind a finding — the proof behind every recommendation.</td></tr>
+    <tr><td>Claimed Result</td><td>A finding you've recorded action on. It stays unverified until the money actually arrives.</td></tr>
+    <tr><td>Verified Profit Created</td><td>The headline metric that matters: money you found, acted on, and confirmed with real evidence.</td></tr>
+    <tr><td>Connection</td><td>A linked data source — your invoices CSV, your payments CSV, and so on. Each connection is one type of financial data from one source.</td></tr>
+    <tr><td>Run</td><td>One execution of FIND MONEY. Every press of the button records a new run with its own findings.</td></tr>
+    <tr><td>Insufficient Evidence</td><td>A detector that couldn't run because the required data wasn't connected. Not an error — a signal to connect more data.</td></tr>
+    <tr><td>Audit Log</td><td>A permanent record of actions taken in the system — logins, runs, claims, verifications — for accountability.</td></tr>
+    <tr><td>CSV</td><td>Comma-Separated Values — a simple spreadsheet format almost every accounting tool can export, and FIND MY MONEY™ reads directly.</td></tr>
+  </table>
+</div>
+
+<footer>
+FIND MY MONEY™ · A JAVA1KIND™ Product · <a href="mailto:hello@java1kind.xyz">hello@java1kind.xyz</a><br>
+Expected values are estimates based on recovery-rate assumptions and are not guarantees of financial recovery. Only independently verified results count toward Verified Profit Created.<br>
+Copyright © 2026 Devin B. Royal. All Rights Reserved.
+</footer>
+{% endblock %}

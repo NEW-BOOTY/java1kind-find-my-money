@@ -1,0 +1,199 @@
+{
+  "_meta": {
+    "description": "CVR-001 independent ground-truth manifest for FIND MY MONEY financial validation",
+    "dataset": "12-month synthetic US digital-services agency (Apex Digital LLC, USD)",
+    "period": "2025-01-01 to 2025-12-31",
+    "note": "Written BEFORE running the application. Each expected finding is independently derived from the raw CSV data by direct inspection.",
+    "copyright": "Copyright (c) Devin B. Royal. All Rights Reserved."
+  },
+
+  "expected_findings": [
+    {
+      "detector": "overdue_invoices",
+      "category": "revenue_recovery",
+      "customer": "Stonehaven Media",
+      "currency": "USD",
+      "amount_at_stake": 14500.00,
+      "recovery_rate": 0.55,
+      "expected_value": 7975.00,
+      "invoice_ids": ["INV-2025-047", "INV-2025-061"],
+      "days_overdue": [142, 98],
+      "rationale": "Two unpaid invoices, both past due_date as of 2025-12-31"
+    },
+    {
+      "detector": "overdue_invoices",
+      "category": "revenue_recovery",
+      "customer": "Riverside Bakery",
+      "currency": "USD",
+      "amount_at_stake": 3200.00,
+      "recovery_rate": 0.55,
+      "expected_value": 1760.00,
+      "invoice_ids": ["INV-2025-089"],
+      "days_overdue": [62],
+      "rationale": "One unpaid invoice past due"
+    },
+    {
+      "detector": "failed_payments",
+      "category": "revenue_recovery",
+      "customer": "Stonehaven Media",
+      "currency": "USD",
+      "amount_at_stake": 8500.00,
+      "recovery_rate": 0.45,
+      "expected_value": 3825.00,
+      "payment_ids": ["PAY-2025-091"],
+      "rationale": "Card declined, not retried to completion"
+    },
+    {
+      "detector": "duplicate_payments",
+      "category": "cost_savings",
+      "vendor": "cloudhost inc",
+      "currency": "USD",
+      "amount_at_stake": 1200.00,
+      "recovery_rate": 0.90,
+      "expected_value": 1080.00,
+      "payment_ids": ["PAY-2025-034", "PAY-2025-035"],
+      "rationale": "Same vendor, same amount ($1200), within 30 days (2025-03-01 and 2025-03-03)"
+    },
+    {
+      "detector": "vendor_price_creep",
+      "category": "cost_savings",
+      "vendor": "Designware Pro",
+      "item": "Creative Suite",
+      "currency": "USD",
+      "first_period": "2025-01",
+      "last_period": "2025-10",
+      "increase_pct": 33.3,
+      "rationale": "Monthly charge rose from $300 (Jan) to $400 (Oct-Dec), 33% increase"
+    },
+    {
+      "detector": "unused_saas",
+      "category": "cost_savings",
+      "product": "ProjectTrackPro",
+      "currency": "USD",
+      "signal": "unused for 95 days",
+      "annual_waste": 1440.00,
+      "recovery_rate": 0.80,
+      "expected_value": 1152.00,
+      "rationale": "Active subscription, last_used_days_ago=95, $120/mo = $1440/yr waste"
+    },
+    {
+      "detector": "unused_saas",
+      "category": "cost_savings",
+      "product": "MarketingPilot",
+      "currency": "USD",
+      "signal": "8 of 25 seats active",
+      "unused_fraction": 0.68,
+      "rationale": "25 seats paid, only 8 active; 68% seat waste at $500/mo"
+    },
+    {
+      "detector": "duplicate_software",
+      "category": "cost_savings",
+      "category_overlap": "project_management",
+      "tools": "ProjectTrackPro, BaseCampClone",
+      "currency": "USD",
+      "rationale": "Two active subscriptions in the same category (project_management)"
+    },
+    {
+      "detector": "low_margin_customers",
+      "category": "pricing",
+      "customer": "CheapDeals Inc",
+      "currency": "USD",
+      "margin_pct": 6.7,
+      "target_margin_pct": 25.0,
+      "rationale": "Revenue $15000, cost $14000, margin = 6.7% vs 25% target"
+    },
+    {
+      "detector": "missed_leads",
+      "category": "revenue_recovery",
+      "currency": "USD",
+      "lead_count": 2,
+      "rationale": "Two leads with status=new, no touch in >7 days"
+    },
+    {
+      "detector": "abandoned_quotes",
+      "category": "revenue_recovery",
+      "customer": "BrightSpark Agency",
+      "currency": "USD",
+      "amount_at_stake": 22000.00,
+      "recovery_rate": 0.30,
+      "expected_value": 6600.00,
+      "rationale": "Opportunity status=quote_sent, created 2025-07-10 (>21 days old)"
+    },
+    {
+      "detector": "churn_risk_customers",
+      "category": "revenue_recovery",
+      "customer": "OldClient Corp",
+      "currency": "USD",
+      "rationale": "3+ invoices, last invoice >90 days ago (2025-06-15), no recent activity"
+    },
+    {
+      "detector": "renewals",
+      "category": "revenue_recovery",
+      "customer": "Harbor Digital",
+      "currency": "USD",
+      "amount_at_stake": 36000.00,
+      "recovery_rate": 0.50,
+      "expected_value": 18000.00,
+      "rationale": "Contract renews_at=2025-12-20, within 45-day window from Dec 1 review date"
+    },
+    {
+      "detector": "cashflow_risk",
+      "category": "revenue_recovery",
+      "rationale": "Overdue receivables = $17700 / total open = $24900 = 71% share, exceeds 40% threshold"
+    },
+    {
+      "detector": "revenue_decline",
+      "category": "revenue_recovery",
+      "rationale": "Nov revenue $8500 vs Q3 avg $16833, decline = 49.5% exceeds 15% threshold"
+    }
+  ],
+
+  "NOT_expected_findings": [
+    {
+      "reason": "Legitimate recurring expense — TechHosting monthly $850, no price change",
+      "record_ids": ["EXP-2025-T01 through T12"]
+    },
+    {
+      "reason": "Payment PAY-2025-080 and PAY-2025-081 are for different vendors (same amount, different counterparty) — must NOT flag as duplicate",
+      "record_ids": ["PAY-2025-080", "PAY-2025-081"]
+    },
+    {
+      "reason": "Invoice INV-2025-099 has status=paid — must NOT appear in overdue findings",
+      "record_ids": ["INV-2025-099"]
+    },
+    {
+      "reason": "GBP and USD payments of same amount — cross-currency must never be combined",
+      "record_ids": ["PAY-2025-GBP-01", "PAY-2025-USD-77"]
+    }
+  ],
+
+  "reconciliation_expected": [
+    {
+      "type": "refund",
+      "payment_id": "PAY-2025-022",
+      "refund_id": "REF-2025-003",
+      "payment_amount": 5000.00,
+      "refund_amount": 5000.00,
+      "net_expected": 0.00,
+      "state_expected": "REVERSED"
+    },
+    {
+      "type": "partial_refund",
+      "payment_id": "PAY-2025-045",
+      "refund_id": "REF-2025-007",
+      "payment_amount": 3200.00,
+      "refund_amount": 800.00,
+      "net_expected": 2400.00,
+      "state_expected": "PARTIALLY_REVERSED"
+    },
+    {
+      "type": "chargeback",
+      "payment_id": "PAY-2025-067",
+      "chargeback_id": "CB-2025-001",
+      "payment_amount": 1500.00,
+      "chargeback_amount": 1500.00,
+      "net_expected": 0.00,
+      "state_expected": "REVERSED"
+    }
+  ]
+}

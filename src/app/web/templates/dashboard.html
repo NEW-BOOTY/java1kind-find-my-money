@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block body %}
+<h1 class="logo">FIND MY MONEY™</h1>
+<div class="sub">JAVA1KIND™ · {{ user.display_name or user.email }} · <a href="/connections?org={{ org.id }}">Your data</a> · <a href="/results?org={{ org.id }}">Money recovered</a> · <a href="/reconciliation?org={{ org.id }}">Accountant tools</a> · <a href="/team?org={{ org.id }}">Team</a> · <a href="/account?org={{ org.id }}">Account</a> · <a href="/billing?org={{ org.id }}">Billing</a> · <a href="/orgs/new">New organization</a> ·
+<a href="/guide?org={{ org.id }}">Guide</a> · <a href="/orgs/{{ org.id }}/export">Export my data</a> ·
+<form method="post" action="/logout" style="display:inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link" style="background:none;border:0;color:var(--teal);cursor:pointer;font-size:14px;padding:0" type="submit">Sign out</button></form>
+</div>
+<div class="tagline">Find where your business is leaving money on the table.</div>
+
+{% if flash %}<div class="flash">{{ flash }}</div>{% endif %}
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+{% if not connections %}
+<div class="card" style="border-color:var(--teal)">
+  <h2>Get your first finding in about 5 minutes</h2>
+  <p><strong>Step 1 — Add your data.</strong> Export your invoices as a CSV file from QuickBooks, Xero, or any accounting tool, then upload it under <a href="/connections?org={{ org.id }}">Your data</a>. Start with invoices only — you can add more later to find more.</p>
+  <p><strong>Step 2 — Check it looks right.</strong> We'll show you what we found in the file before anything runs.</p>
+  <p><strong>Step 3 — Press FIND MONEY.</strong> You get a short, ranked list of specific dollars you're losing, each one backed by the exact records behind it.</p>
+  <p>
+    <a class="btn small" href="/connections?org={{ org.id }}">Add your first file</a>
+    <a class="btn small grey" href="/guide?org={{ org.id }}">Read the guide</a>
+  </p>
+  <form method="post" action="/connections/sample" style="display:inline">
+    <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="org" value="{{ org.id }}">
+    <button class="btn small grey" type="submit">No file handy? See it work with sample data</button>
+  </form>
+</div>
+{% endif %}
+
+<form method="get" action="/dashboard" id="pickers">
+  <div style="margin-bottom:14px">
+    <label for="org">Organization</label>
+    <select name="org" id="org" onchange="this.form.submit()">
+      {% for o in orgs %}<option value="{{ o.id }}" {% if o.id == org.id %}selected{% endif %}>{{ o.name }}</option>{% endfor %}
+    </select>
+  </div>
+</form>
+
+<form method="post" action="/run" style="display:inline">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="org" value="{{ org.id }}">
+  <button class="btn" type="submit">FIND MONEY</button>
+</form>
+{% if last_run %}
+<span class="muted" style="margin-left:14px">Last run {{ last_run.finished_at | fmt_ts }} — checked all your data sources: {% for k, v in last_run_sources.items() %}{{ k }} ({{ v }}){% if not loop.last %}, {% endif %}{% endfor %}</span>
+{% endif %}
+
+<div class="tiles">
+  <div class="tile"><div class="k">Found (estimated)</div><div class="v">{{ org.base_currency }} {{ totals.money_found_expected | money }}</div>
+  <div class="note">What your open findings could be worth, using the stated recovery assumption for each type.</div></div>
+  <div class="tile"><div class="k">In progress</div><div class="v">{{ org.base_currency }} {{ totals.in_progress | money }}</div>
+  <div class="note">Results you've recorded and are working on, not yet verified.</div></div>
+  <div class="tile"><div class="k">Actually recovered</div><div class="v">{{ org.base_currency }} {{ totals.verified_profit | money }}</div>
+  <div class="note">Verified Profit Created — only money confirmed with evidence counts here.</div></div>
+</div>
+
+<p style="font-size:15px">Where the found money sits ({{ org.base_currency }}): Revenue recovery {{ totals.revenue_recovery | money }} · Cost savings {{ totals.cost_savings | money }} · Pricing opportunities {{ totals.pricing_opportunities | money }}</p>
+
+{% if totals.other_currencies %}
+<div class="card">
+  <h3>Other currencies (kept separate — never mixed into the totals above)</h3>
+  {% for cur, vals in totals.other_currencies.items() %}
+  <p>{{ cur }}: Found (estimated) {{ vals.money_found_expected | money }} · In progress {{ vals.in_progress | money }} · Actually recovered {{ vals.verified_profit | money }}</p>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% for line in detector_lines %}
+<p class="detector-note">{{ line }}</p>
+{% endfor %}
+
+{% if record_view %}
+<div class="card">
+  <h2>Source record</h2>
+  <p><a href="/dashboard?org={{ org.id }}">Close record</a></p>
+  <pre class="json">{{ record_view | pretty_json }}</pre>
+</div>
+{% endif %}
+
+<h2 style="margin-top:28px">Your top recommendations</h2>
+{% if last_run and last_run.summary %}
+<div class="card"><h2>Executive summary</h2><pre style="white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.55">{{ last_run.summary }}</pre></div>
+{% endif %}
+{% for f in findings %}
+<div class="rec">
+  <h3>{{ loop.index }}. {{ f.title }} — {{ f.currency }} {{ f.expected_value | money }} expected</h3>
+  <div>{{ f.description }}</div>
+  <div>
+    <span class="chip">At stake {{ f.currency }} {{ f.amount_at_stake | money }}</span>
+    <span class="chip">Confidence: {{ f.confidence }}</span>
+    <span class="chip">Effort: {% if f.effort == 1 %}Quick win{% elif f.effort == 2 %}A phone call{% else %}A negotiation{% endif %}</span>
+    <span class="chip">~{{ f.days_to_value }} days to value</span>
+  </div>
+  <div class="actions">
+    {% if f.evidence_rows %}
+    <details open>
+      <summary style="color:var(--teal);cursor:pointer;display:inline">Evidence — the records behind this finding</summary>
+      <table>
+        <tr><th>Record</th><th>Who</th><th>Amount</th><th>Date</th><th>Due</th><th>Status</th></tr>
+        {% for r in f.evidence_rows %}
+        <tr><td>{{ r.kind }} {{ r.ref }}</td><td>{{ r.who }}</td><td>{{ r.currency }} {{ r.amount }}</td><td>{{ r.date }}</td><td>{{ r.due_date }}</td><td>{{ r.status }}</td></tr>
+        {% endfor %}
+      </table>
+      {% for sr in f.evidence.source_records or [] %}
+      <p><a href="/dashboard?org={{ org.id }}&record={{ sr.id }}">Inspect {{ sr.entity }} {{ sr.source_record_id }}</a></p>
+      {% endfor %}
+      <details>
+        <summary style="color:var(--teal);cursor:pointer;display:inline">Technical details (JSON)</summary>
+        <pre class="json">{{ f.evidence | pretty_json }}</pre>
+      </details>
+    </details>
+    {% else %}
+    <details>
+      <summary style="color:var(--teal);cursor:pointer;display:inline">Show evidence</summary>
+      <pre class="json">{{ f.evidence | pretty_json }}</pre>
+    </details>
+    {% endif %}
+    {% if f.reminder %}
+    <details>
+      <summary style="color:var(--teal);cursor:pointer;display:inline">Do it now — ready-to-send payment reminder</summary>
+      <pre style="white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.55">{{ f.reminder }}</pre>
+      <p class="muted">Copy this into your email, adjust anything you like, and send it. Then record the result below when the money arrives.</p>
+    </details>
+    {% endif %}
+    <form method="post" action="/findings/{{ f.id }}/claim">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="org" value="{{ org.id }}">
+      <input type="number" step="0.01" min="0" name="amount" value="{{ f.expected_value }}" style="width:110px" aria-label="Amount recovered or in progress">
+      <input type="text" name="note" placeholder="What did you do?" style="width:220px" aria-label="What was done">
+      <button class="link" type="submit">I did this — record result</button>
+    </form>
+    <form method="post" action="/findings/{{ f.id }}/dismiss">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="org" value="{{ org.id }}">
+      <button class="link" type="submit">Dismiss</button>
+    </form>
+  </div>
+</div>
+{% else %}
+<p class="muted">No open recommendations yet. Add your data under Your data, then press FIND MONEY.</p>
+{% endfor %}
+
+<footer>
+Expected value = amount at stake × a stated recovery assumption per finding type. These are starting estimates, not guarantees. Recorded results count as Actually recovered only after the evidence check on the Money recovered page.
+</footer>
+{% endblock %}

@@ -1,0 +1,4 @@
+id,customer,amount,currency,date,status,payment_id
+REF-2025-003,Harbor Digital,5000.00,USD,2025-06-15,refund,PAY-2025-022
+REF-2025-007,CheapDeals Inc,800.00,USD,2025-11-01,refund,PAY-2025-045
+CB-2025-001,CheapDeals Inc,1500.00,USD,2025-08-10,chargeback,PAY-2025-067

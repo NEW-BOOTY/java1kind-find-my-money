@@ -1,0 +1,3 @@
+id,vendor,product,amount,currency,date,category
+exp-3001,OfficeLand,Office supplies,1000.00,NOK,2026-01-15,office
+exp-3002,OfficeLand,Office supplies,1250.00,NOK,2026-02-15,office

@@ -1,0 +1,20 @@
+# FIND MY MONEY — cloudflared tunnel "find-my-money-vm"
+# findmoney.java1kind.xyz -> http://127.0.0.1:3200 (ingress set via Cloudflare API)
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+[Unit]
+Description=FIND MY MONEY Cloudflare tunnel (findmoney.java1kind.xyz)
+After=network.target find-my-money.service
+Wants=find-my-money.service
+
+[Service]
+Type=simple
+ExecStartPre=/home/hatch/workspace/find-my-money-live/deploy/ensure-helpers.sh
+ExecStart=/home/hatch/workspace/find-my-money-live/deploy/run-tunnel.sh
+# Restart=always (not on-failure): clean SIGTERM exits (Result=success)
+# are never restarted by on-failure — the Business Launch lesson.
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.

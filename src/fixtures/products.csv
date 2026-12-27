@@ -1,0 +1,4 @@
+id,name,price,currency,category
+prod-8001,Consulting,5000.00,NOK,advisory
+prod-8002,Support,5400.00,NOK,support
+prod-8003,Audit,9000.00,NOK,assurance

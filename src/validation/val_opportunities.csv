@@ -1,0 +1,4 @@
+id,customer,amount,currency,date,status,stage
+opp-V001,BrightSpark Agency,22000.00,USD,2025-07-10,quote_sent,proposal
+opp-V002,Summit Healthcare,45000.00,USD,2025-09-01,won,closedwon
+opp-V003,PinecrestRetail,18000.00,USD,2025-11-05,open,discovery

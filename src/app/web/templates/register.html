@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Create account — FIND MY MONEY™{% endblock %}
+{% block body %}
+<div class="auth-card">
+  <h1 class="logo">FIND MY MONEY™</h1>
+  <p class="tagline">Find where your business is leaving money on the table.</p>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <form method="post" action="/register">
+    <label>Your name</label>
+    <input type="text" name="display_name" required autocomplete="name">
+    <label>Work email</label>
+    <input type="email" name="email" required autocomplete="username">
+    <label>Password (min. 10 characters)</label>
+    <input type="password" name="password" required autocomplete="new-password">
+    <label>Company / organization name</label>
+    <input type="text" name="org_name" required>
+    <label>Currency your business uses</label>
+    <select name="base_currency" required>
+      <option selected>USD</option><option>EUR</option><option>GBP</option><option>CAD</option>
+      <option>AUD</option><option>NOK</option><option>SEK</option><option>DKK</option>
+      <option>CHF</option><option>NZD</option><option>ZAR</option><option>INR</option>
+    </select>
+    <button class="btn" type="submit">Create my account</button>
+  </form>
+  <p class="muted" style="text-align:center;margin-top:16px;">
+    Already have an account? <a href="/login">Sign in</a>
+  </p>
+  <p class="muted" style="text-align:center;margin-top:12px;font-size:12px;">
+    By creating an account you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.
+  </p>
+</div>
+{% endblock %}

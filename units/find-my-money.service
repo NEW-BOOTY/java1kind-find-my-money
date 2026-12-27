@@ -1,0 +1,19 @@
+[Unit]
+Description=FIND MY MONEY app (FastAPI on port 3200)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/find-my-money-live/src
+Environment=PATH=/usr/bin:/opt/hatch-image/bin:/usr/local/bin:/bin
+Environment=FMM_HOST=127.0.0.1
+Environment=FMM_PORT=3200
+Environment=FMM_COOKIE_SECURE=1
+EnvironmentFile=-/home/hatch/workspace/find-my-money-live/fmm-billing.env
+EnvironmentFile=-/etc/environment
+ExecStart=/bin/bash -c 'set -a; [ -f ~/.config/java1kind/privacy.env ] && . ~/.config/java1kind/privacy.env; set +a; exec /home/hatch/workspace/find-my-money-live/src/.venv/bin/python -m app.web.app'
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

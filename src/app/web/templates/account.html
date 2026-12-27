@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Account — FIND MY MONEY™{% endblock %}
+{% block body %}
+<h1 class="logo">FIND MY MONEY™</h1>
+<div class="sub">JAVA1KIND™ · {{ user.display_name or user.email }} · <a href="/dashboard?org={{ org.id }}">Dashboard</a> · <a href="/connections?org={{ org.id }}">Connections</a> · <a href="/results?org={{ org.id }}">Results</a> · <a href="/reconciliation?org={{ org.id }}">Reconciliation</a> · <a href="/team?org={{ org.id }}">Team</a> ·
+<a href="/guide?org={{ org.id }}">Guide</a> ·
+<form method="post" action="/logout" style="display:inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button style="background:none;border:0;color:var(--teal);cursor:pointer;font-size:14px;padding:0" type="submit">Sign out</button></form>
+</div>
+<div class="tagline">Account settings</div>
+{% if flash %}<div class="flash">{{ flash }}</div>{% endif %}
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<div class="card" style="max-width:520px">
+  <h2>Profile</h2>
+  <form method="post" action="/account/profile">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="org" value="{{ org.id }}">
+    <label>Display name</label>
+    <input type="text" name="display_name" value="{{ user.display_name }}" required style="width:100%;margin:6px 0 14px">
+    <label>Email</label>
+    <input type="email" name="email" value="{{ user.email }}" required style="width:100%;margin:6px 0 14px">
+    <button class="btn small" type="submit">Save profile</button>
+  </form>
+</div>
+
+<div class="card" style="max-width:520px;margin-top:18px">
+  <h2>Change password</h2>
+  <form method="post" action="/account/password">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="org" value="{{ org.id }}">
+    <label>Current password</label>
+    <input type="password" name="current_password" required autocomplete="current-password" style="width:100%;margin:6px 0 14px">
+    <label>New password (min. 10 characters)</label>
+    <input type="password" name="new_password" required autocomplete="new-password" style="width:100%;margin:6px 0 14px">
+    <label>Confirm new password</label>
+    <input type="password" name="confirm_password" required autocomplete="new-password" style="width:100%;margin:6px 0 14px">
+    <button class="btn small" type="submit">Change password</button>
+  </form>
+</div>
+
+<div class="card" style="max-width:520px;margin-top:18px;border-color:#fecdca">
+  <h2 style="color:#b42318">Delete account</h2>
+  <p>This permanently deletes your account, all organizations you own, all connected data, and all findings. This cannot be undone.</p>
+  <form method="post" action="/account/delete">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="org" value="{{ org.id }}">
+    <label>Type your email to confirm: <strong>{{ user.email }}</strong></label>
+    <input type="email" name="confirm_email" required placeholder="{{ user.email }}" style="width:100%;margin:6px 0 14px">
+    <button class="btn small" style="background:#b42318" type="submit">Permanently delete my account</button>
+  </form>
+</div>
+{% endblock %}

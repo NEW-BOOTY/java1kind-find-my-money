@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block body %}
+<h1 class="logo">FIND MY MONEY™</h1>
+<div class="sub">JAVA1KIND™ · {{ user.display_name or user.email }} · <a href="/dashboard?org={{ org.id }}">Dashboard</a> · <a href="/connections?org={{ org.id }}">Connections</a> · <a href="/reconciliation?org={{ org.id }}">Reconciliation</a> · <a href="/team?org={{ org.id }}">Team</a> · <a href="/account?org={{ org.id }}">Account</a> ·
+<a href="/guide?org={{ org.id }}">Guide</a> ·
+<form method="post" action="/logout" style="display:inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button style="background:none;border:0;color:var(--teal);cursor:pointer;font-size:14px;padding:0" type="submit">Sign out</button></form>
+</div>
+<div class="tagline">Claimed results &amp; evidence verification - {{ org.name }}</div>
+{% if flash %}<div class="flash">{{ flash }}</div>{% endif %}
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<p>Verified Profit Created counts <strong>verified</strong> results only. Verification requires an evidence note describing the proof (bank entry, credit note, recovered payment reference).</p>
+<div class="card">
+<table>
+<tr><th>Recorded</th><th>Finding</th><th>Amount</th><th>Status</th><th>Note</th><th>Evidence / decision</th></tr>
+{% for r in results %}
+<tr>
+  <td>{{ r.recorded_at | fmt_ts }}</td>
+  <td>{{ r.finding_title }}</td>
+  <td>{{ r.currency }} {{ r.amount | money }}</td>
+  <td>{{ r.status }}</td>
+  <td class="muted">{{ r.note }}</td>
+  <td>
+    {% if r.status == 'unverified' and can_verify %}
+    <form method="post" action="/results/{{ r.id }}/verify" style="margin-bottom:6px">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="org" value="{{ org.id }}">
+      <input type="text" name="evidence_note" placeholder="Evidence (required)" style="width:200px" required>
+      <button class="btn small" type="submit">Verify</button>
+    </form>
+    <form method="post" action="/results/{{ r.id }}/reject">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="org" value="{{ org.id }}">
+      <input type="text" name="reason" placeholder="Reject reason" style="width:200px" required>
+      <button class="btn small grey" type="submit">Reject</button>
+    </form>
+    {% elif r.status == 'verified' %}
+    <span class="muted">{{ r.evidence_note }} (by {{ r.verified_by }})</span>
+    {% elif r.status == 'rejected' %}
+    <span class="muted">{{ r.reject_reason }}</span>
+    {% else %}
+    <span class="muted">Awaiting verification</span>
+    {% endif %}
+  </td>
+</tr>
+{% else %}
+<tr><td colspan="6" class="muted">No claimed results yet. Record one from a recommendation on the dashboard.</td></tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

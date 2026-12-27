@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="auth-card">
+  <h1 class="logo">FIND MY MONEY™</h1>
+  <p class="tagline">First-run setup: create the owner account.</p>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <form method="post" action="/setup">
+    <label>Display name</label>
+    <input type="text" name="display_name" required>
+    <label>Email</label>
+    <input type="email" name="email" required autocomplete="username">
+    <label>Password (min. 10 characters)</label>
+    <input type="password" name="password" required autocomplete="new-password">
+    <label>First organization name</label>
+    <input type="text" name="org_name" required>
+    <label>Currency your business uses</label>
+    <select name="base_currency" required>
+      <option selected>USD</option><option>EUR</option><option>GBP</option><option>CAD</option>
+      <option>AUD</option><option>NOK</option><option>SEK</option><option>DKK</option>
+      <option>CHF</option><option>NZD</option><option>ZAR</option><option>INR</option>
+    </select>
+    <button class="btn" type="submit">Create owner account</button>
+  </form>
+</div>
+{% endblock %}

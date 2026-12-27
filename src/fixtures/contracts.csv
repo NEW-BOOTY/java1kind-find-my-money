@@ -1,0 +1,2 @@
+id,customer,amount,currency,date,renews_at,status
+con-7001,Acme AS,60000.00,NOK,2025-03-20,2026-03-20,active

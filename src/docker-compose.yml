@@ -1,0 +1,12 @@
+# Optional container path - Docker is NOT required to run FIND MY MONEY.
+services:
+  find-my-money:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      FMM_SECRET_KEY: "${FMM_SECRET_KEY:-change-me-in-production}"
+    volumes:
+      - fmm-data:/data
+volumes:
+  fmm-data:

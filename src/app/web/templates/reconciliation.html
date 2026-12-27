@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block body %}
+<h1 class="logo">FIND MY MONEY™</h1>
+<div class="sub">JAVA1KIND™ · {{ user.display_name or user.email }} · <a href="/dashboard?org={{ org.id }}">Dashboard</a> · <a href="/connections?org={{ org.id }}">Connections</a> · <a href="/results?org={{ org.id }}">Results</a> · <a href="/guide?org={{ org.id }}">Guide</a></div>
+<div class="tagline">Payment reconciliation — {{ org.name }}</div>
+{% if flash %}<div class="flash">{{ flash }}</div>{% endif %}
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<p>When the same payment appears in two file sources, it auto-merges into one economic event. Cross-source matches (different providers) appear below as candidates for your review — they are never auto-merged. Payment reversals (refunds, chargebacks, disputes) reduce the net. Every change is recorded as an append-only revision.</p>
+
+<h2 style="margin-top:24px">Pending candidates ({{ recon.candidates | selectattr('data.status', 'equalto', 'PENDING') | list | length }})</h2>
+{% for c in recon.candidates %}
+{% if c.data.status == 'PENDING' %}
+<div class="rec">
+  <h3>Candidate {{ c.id[:12] }}… — {{ c.data.rule }} (confidence {{ c.data.confidence }})</h3>
+  <div class="muted">Left event {{ c.left_id[:12] }}… · Right event {{ c.right_id[:12] }}…</div>
+  <div>Two payments with matching currency and amount were found from different sources. Review whether they represent the same transaction.</div>
+  {% if can_decide %}
+  <form method="post" action="/reconciliation/candidates/{{ c.id }}/decision" style="margin-top:8px">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="org" value="{{ org.id }}">
+    <input type="hidden" name="decision" value="approve">
+    <input type="text" name="reason" placeholder="Reason (min 12 chars)" style="width:300px" required minlength="12">
+    <button class="btn small" type="submit">Match (merge)</button>
+  </form>
+  <form method="post" action="/reconciliation/candidates/{{ c.id }}/decision" style="margin-top:6px">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="org" value="{{ org.id }}">
+    <input type="hidden" name="decision" value="reject">
+    <input type="text" name="reason" placeholder="Reason (min 12 chars)" style="width:300px" required minlength="12">
+    <button class="btn small grey" type="submit">Distinct (separate)</button>
+  </form>
+  {% else %}
+  <div class="muted">Only admins can review candidates.</div>
+  {% endif %}
+</div>
+{% endif %}
+{% else %}
+<p class="muted">No pending candidates. Cross-source payments either auto-merge (same file source) or haven't been detected yet.</p>
+{% endfor %}
+
+<h2 style="margin-top:28px">Economic events ({{ recon.events | length }})</h2>
+<div class="card">
+<table>
+<tr><th>Event</th><th>Currency</th><th>Gross</th><th>Net</th><th>State</th><th>Customer</th><th>Provider</th></tr>
+{% for e in recon.events %}
+<tr>
+  <td>{{ e.id[:12] }}…</td>
+  <td>{{ e.currency }}</td>
+  <td>{{ e.gross | money }}</td>
+  <td>{{ e.net | money }}</td>
+  <td>{{ e.state }}</td>
+  <td>{{ e.data.customer }}</td>
+  <td>{{ e.data.provider }}</td>
+</tr>
+{% else %}
+<tr><td colspan="7" class="muted">No economic events yet. Connect payment data and run FIND MONEY.</td></tr>
+{% endfor %}
+</table>
+</div>
+
+<h2 style="margin-top:28px">Recent revisions (append-only)</h2>
+<div class="card">
+<table>
+<tr><th>Event</th><th>Previous net</th><th>Net</th><th>Delta</th><th>State</th></tr>
+{% for r in recon.revisions %}
+{% set d = r.data_json | from_json %}
+<tr>
+  <td>{{ r.event_id[:12] }}…</td>
+  <td>{{ d.previous_net }}</td>
+  <td>{{ d.net }}</td>
+  <td>{{ d.delta }}</td>
+  <td>{{ d.state }}</td>
+</tr>
+{% else %}
+<tr><td colspan="5" class="muted">No revisions yet.</td></tr>
+{% endfor %}
+</table>
+</div>
+
+<h2 style="margin-top:28px">Decisions ({{ recon.decisions | length }})</h2>
+<div class="card">
+<table>
+<tr><th>Decision</th><th>Event</th><th>Action</th><th>Reason</th><th>Actor</th></tr>
+{% for d in recon.decisions %}
+{% set dd = d.data_json | from_json %}
+<tr>
+  <td>{{ d.id[:12] }}…</td>
+  <td>{{ d.event_id[:12] if d.event_id else '—' }}…</td>
+  <td>{{ "MATCHED" if dd.approve else "DISTINCT" }}</td>
+  <td class="muted">{{ dd.reason }}</td>
+  <td>{{ dd.actor }}</td>
+</tr>
+{% else %}
+<tr><td colspan="5" class="muted">No decisions yet.</td></tr>
+{% endfor %}
+</table>
+</div>
+
+<footer>Reconciliation is conservative: it never infers recognized revenue. Net amounts are projections that change as new evidence arrives. All revisions and decisions are append-only — nothing is erased.</footer>
+{% endblock %}

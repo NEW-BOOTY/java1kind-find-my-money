@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Sign in — FIND MY MONEY™{% endblock %}
+{% block body %}
+<div class="auth-card">
+  <h1 class="logo">FIND MY MONEY™</h1>
+  <p class="tagline">Find where your business is leaving money on the table.</p>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <form method="post" action="/login">
+    <label>Email</label>
+    <input type="email" name="email" required autocomplete="username">
+    <label>Password</label>
+    <input type="password" name="password" required autocomplete="current-password">
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+  <p class="muted" style="text-align:center;margin-top:16px;">
+    New here? <a href="/register">Create an account</a>
+  </p>
+  <p class="muted" style="text-align:center;margin-top:6px;">
+    <a href="/forgot-password">Forgot password?</a>
+  </p>
+  <p class="muted" style="text-align:center;margin-top:12px;font-size:12px;">
+    <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a>
+  </p>
+</div>
+{% endblock %}

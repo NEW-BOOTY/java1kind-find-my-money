@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright © Devin B. Royal. All Rights Reserved.
+     FIND MY MONEY™ — launchd agent (macOS)
+
+     INSTALL:
+       cp deploy/com.java1kind.findmoney.plist ~/Library/LaunchAgents/
+       launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.java1kind.findmoney.plist
+
+     START / STOP:
+       launchctl kickstart -k gui/$(id -u)/com.java1kind.findmoney
+       launchctl kill SIGTERM gui/$(id -u)/com.java1kind.findmoney
+
+     REMOVE:
+       launchctl bootout gui/$(id -u)/com.java1kind.findmoney
+       rm ~/Library/LaunchAgents/com.java1kind.findmoney.plist
+
+     LOGS:
+       tail -f /Volumes/INTELLECTUAL-PROPERTY/Find-Money/find-my-money/logs/fmm.log
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.java1kind.findmoney</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Volumes/INTELLECTUAL-PROPERTY/Find-Money/find-my-money/.venv/bin/python</string>
+    <string>-m</string>
+    <string>uvicorn</string>
+    <string>app.web.app:create_app</string>
+    <string>--factory</string>
+    <string>--host</string>
+    <string>127.0.0.1</string>
+    <string>--port</string>
+    <string>3000</string>
+    <string>--workers</string>
+    <string>1</string>
+    <string>--log-level</string>
+    <string>info</string>
+    <string>--access-log</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Volumes/INTELLECTUAL-PROPERTY/Find-Money/find-my-money</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>FMM_HOST</key>
+    <string>127.0.0.1</string>
+    <key>FMM_PORT</key>
+    <string>3000</string>
+    <key>FMM_DATA_DIR</key>
+    <string>/Volumes/INTELLECTUAL-PROPERTY/Find-Money/find-my-money/data</string>
+    <key>FMM_DB_PATH</key>
+    <string>/Volumes/INTELLECTUAL-PROPERTY/Find-Money/find-my-money/data/find_my_money.db</string>
+    <!-- FMM_SECRET_KEY: set here OR let the app auto-generate from data/.secret_key -->
+    <!-- <key>FMM_SECRET_KEY</key><string>REPLACE_WITH_SECRET</string> -->
+    <key>FMM_SESSION_TTL_HOURS</key>
+    <string>24</string>
+    <key>FMM_COOKIE_SECURE</key>
+    <string>1</string>
+    <key>FMM_ALLOW_PRIVATE_CONNECTORS</key>
+    <string>0</string>
+    <key>PYTHONUNBUFFERED</key>
+    <string>1</string>
+  </dict>
+
+  <!-- Restart on crash, but not on clean exit (deliberate shutdown) -->
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+    <key>Crashed</key>
+    <true/>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <!-- Throttle restart loop -->
+  <key>ThrottleInterval</key>
+  <integer>15</integer>
+
+  <key>ProcessType</key>
+  <string>Background</string>
+
+  <key>StandardOutPath</key>
+  <string>/Volumes/INTELLECTUAL-PROPERTY/Find-Money/find-my-money/logs/fmm.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Volumes/INTELLECTUAL-PROPERTY/Find-Money/find-my-money/logs/fmm.log</string>
+</dict>
+</plist>
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->

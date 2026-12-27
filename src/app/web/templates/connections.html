@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block body %}
+<h1 class="logo">FIND MY MONEY™</h1>
+<div class="sub">JAVA1KIND™ · {{ user.display_name or user.email }} · <a href="/dashboard?org={{ org.id }}">Dashboard</a> · <a href="/results?org={{ org.id }}">Money recovered</a> · <a href="/guide?org={{ org.id }}">Guide</a></div>
+<div class="tagline">Your data for {{ org.name }}</div>
+{% if flash %}<div class="flash">{{ flash }}</div>{% endif %}
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<div class="card">
+<h2>Your data sources</h2>
+<table>
+<tr><th>Name</th><th>System</th><th>Status</th><th>Last sync</th><th>Last error</th><th></th></tr>
+{% for c in connections %}
+<tr>
+  <td>{{ c.name }}</td><td>{{ c.source_system }}</td><td>{{ c.status }}</td>
+  <td>{{ c.last_sync_at | fmt_ts if c.last_sync_at else 'never' }}</td>
+  <td class="muted">{{ c.last_error or '' }}</td>
+  <td>
+    <form method="post" action="/connections/{{ c.id }}/sync" style="display:inline">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="org" value="{{ org.id }}">
+      <button class="btn small grey" type="submit">Sync now</button>
+    </form>
+    <form method="post" action="/connections/{{ c.id }}/delete" style="display:inline">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="org" value="{{ org.id }}">
+      <button class="btn small grey" type="submit">Delete</button>
+    </form>
+  </td>
+</tr>
+{% else %}
+<tr><td colspan="6" class="muted">No data yet. Add your first file below — invoices are the best place to start.</td></tr>
+{% endfor %}
+</table>
+</div>
+
+<div class="card">
+<h2>Step 1 — Add a file (CSV)</h2>
+<p class="muted">Export from QuickBooks, Xero, FreshBooks, Wave, or a spreadsheet, then upload the file here. We'll detect what kind of records it holds — you can change that if we guess wrong. Start with <strong>invoices</strong>; add payments, expenses, and subscriptions later to find more.</p>
+<form method="post" action="/connections" enctype="multipart/form-data">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="org" value="{{ org.id }}">
+  <input type="hidden" name="source_system" value="csv">
+  <p><label>File <input type="file" name="csv_file" accept=".csv,text/csv"></label></p>
+  <p><label>Name (optional) <input type="text" name="name" placeholder="QuickBooks invoices"></label></p>
+  <p><label>What kind of records?
+    <select name="entity">
+      <option value="auto" selected>Detect automatically</option>
+      <option>invoice</option><option>payment</option><option>expense</option><option>customer</option>
+      <option>vendor</option><option>product</option><option>subscription</option><option>lead</option>
+      <option>opportunity</option><option>contract</option>
+    </select></label></p>
+  <details>
+    <summary style="color:var(--teal);cursor:pointer">Or paste the CSV text instead</summary>
+    <p><textarea name="csv_text" rows="8" style="width:100%" placeholder="id,customer,amount,currency,date,due_date,status"></textarea></p>
+  </details>
+  <button class="btn small" type="submit">Add this data</button>
+</form>
+<form method="post" action="/connections/sample" style="margin-top:10px">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="org" value="{{ org.id }}">
+  <button class="btn small grey" type="submit">Just exploring? Load sample data</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Advanced — connect an HTTPS data endpoint</h2>
+<p class="muted">For technical users and bookkeepers with a ledger API. Pulls JSON from an HTTPS endpoint; provider payload shapes (QuickBooks, Stripe, HubSpot, M365, Xero) are translated by the built-in mappers. Tokens and keys are <strong>encrypted at rest</strong> on this server, and endpoints must use HTTPS and return JSON directly (no redirects).</p>
+<form method="post" action="/connections">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="org" value="{{ org.id }}">
+  <p><label>Name <input type="text" name="name" required placeholder="Ledger API"></label></p>
+  <p><label>System
+    <select name="source_system">
+      <option>http</option><option>quickbooks</option><option>stripe</option>
+      <option>hubspot</option><option>m365</option><option>xero</option>
+    </select></label></p>
+  <p><label>URL <input type="text" name="url" style="width:70%" required placeholder="https://example.com/ledger.json"></label></p>
+  <p><label>Record kind (optional) <input type="text" name="entity" placeholder="invoice"></label>
+       <label>Records path (optional) <input type="text" name="records_path" placeholder="data.items"></label></p>
+  <p><label>Bearer token (optional) <input type="password" name="token" autocomplete="off"></label>
+       <label>API key (optional) <input type="password" name="api_key" autocomplete="off"></label></p>
+  <button class="btn small" type="submit">Add endpoint</button>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FIND MY MONEY™ — One Pager</title>
+<style>
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #fff;
+    width: 8.5in;
+    height: 11in;
+    overflow: hidden;
+    color: #101828;
+  }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── HEADER BAND ── */
+  .header {
+    background: linear-gradient(135deg, #0b7a6e 0%, #064e45 100%);
+    color: white;
+    padding: 36px 52px 30px;
+    flex-shrink: 0;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .brand { font-size: 11px; letter-spacing: 2px; opacity: .75; text-transform: uppercase; margin-bottom: 6px; }
+  .product-name { font-size: 44px; font-weight: 900; letter-spacing: -1px; line-height: 1; }
+  .tagline { font-size: 17px; margin-top: 8px; opacity: .9; font-weight: 400; max-width: 480px; line-height: 1.4; }
+  .header-pill {
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    white-space: nowrap;
+    margin-top: 6px;
+  }
+
+  /* ── BODY ── */
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 52px;
+    background: #fff;
+  }
+
+  /* ── WHO NEEDS THIS ── */
+  .who-section {
+    padding: 24px 0 16px;
+    border-bottom: 1px solid #e4e7ec;
+  }
+  .section-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #0b7a6e;
+    margin-bottom: 12px;
+  }
+  .who-grid {
+    display: flex;
+    gap: 10px;
+  }
+  .who-pill {
+    background: #f0fdf9;
+    border: 1px solid #a7f3d0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #065f46;
+    white-space: nowrap;
+  }
+
+  /* ── PROBLEM ROW ── */
+  .problem-row {
+    padding: 16px 0;
+    border-bottom: 1px solid #e4e7ec;
+  }
+  .problem-intro {
+    font-size: 15px;
+    color: #344054;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .losses {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .loss-card {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .loss-num { font-size: 20px; font-weight: 900; color: #b91c1c; }
+  .loss-txt { font-size: 11px; color: #7f1d1d; margin-top: 3px; line-height: 1.3; }
+
+  /* ── HOW IT WORKS ── */
+  .how-section {
+    padding: 16px 0;
+    border-bottom: 1px solid #e4e7ec;
+  }
+  .steps {
+    display: flex;
+    gap: 0;
+    align-items: flex-start;
+  }
+  .step {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .step-arrow {
+    font-size: 20px;
+    color: #d1d5db;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+  .step-num {
+    width: 28px;
+    height: 28px;
+    background: #0b7a6e;
+    color: white;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-text h4 { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .step-text p { font-size: 11.5px; color: #667085; line-height: 1.4; }
+
+  /* ── WHAT IT FINDS ── */
+  .finds-section {
+    padding: 16px 0;
+    border-bottom: 1px solid #e4e7ec;
+  }
+  .finds-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .find-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: #f9fafb;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .find-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .dot-green { background: #0b7a6e; }
+  .dot-amber { background: #d97706; }
+  .dot-blue  { background: #2563eb; }
+  .find-row span { font-size: 12px; font-weight: 600; color: #344054; line-height: 1.4; }
+
+  /* ── PROOF STRIP ── */
+  .proof-strip {
+    background: #f0fdf9;
+    border-top: 2px solid #0b7a6e;
+    border-bottom: 2px solid #0b7a6e;
+    padding: 12px 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+  .proof-stat { text-align: center; }
+  .proof-num { font-size: 26px; font-weight: 900; color: #0b7a6e; line-height: 1; }
+  .proof-label { font-size: 10.5px; color: #374151; margin-top: 2px; font-weight: 500; }
+  .proof-divider { width: 1px; height: 36px; background: #a7f3d0; }
+
+  /* ── BOTTOM ROW ── */
+  .bottom-row {
+    padding: 14px 0 10px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    flex: 1;
+  }
+
+  /* Pricing card */
+  .pricing-card {
+    flex: 1;
+    background: #0b7a6e;
+    color: white;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .pricing-card .label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; opacity: .8; margin-bottom: 6px; }
+  .price { font-size: 38px; font-weight: 900; line-height: 1; }
+  .price-sub { font-size: 13px; opacity: .85; margin-bottom: 12px; }
+  .pricing-features { list-style: none; }
+  .pricing-features li {
+    font-size: 12px;
+    padding: 3px 0;
+    opacity: .92;
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .pricing-features li::before { content: "✓"; font-weight: 800; opacity: 1; flex-shrink: 0; }
+  .cancel-note { font-size: 11px; opacity: .7; margin-top: 10px; border-top: 1px solid rgba(255,255,255,.2); padding-top: 8px; }
+
+  /* Testimonial / evidence */
+  .evidence-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .evidence-box {
+    background: #f9fafb;
+    border: 1px solid #e4e7ec;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #344054;
+  }
+  .evidence-box strong { color: #0b7a6e; }
+  .evidence-note { font-size: 10.5px; color: #9ca3af; margin-top: 4px; font-style: italic; }
+
+  /* QR + URL */
+  .qr-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 140px;
+  }
+  .qr-wrap {
+    background: white;
+    border: 2px solid #0b7a6e;
+    border-radius: 12px;
+    padding: 8px;
+    display: inline-block;
+  }
+  .qr-url {
+    font-size: 11px;
+    font-weight: 700;
+    color: #0b7a6e;
+    text-align: center;
+    word-break: break-all;
+  }
+  .qr-cta {
+    font-size: 10px;
+    color: #667085;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #101828;
+    color: #9ca3af;
+    padding: 10px 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+  .footer strong { color: white; }
+  .footer a { color: #6ee7b7; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="brand">A JAVA1KIND™ Product</div>
+        <div class="product-name">FIND MY MONEY™</div>
+        <div class="tagline">Connect your financial data. Press one button.<br>See exactly where your business is losing money.</div>
+      </div>
+      <div class="header-pill">$128.05/month · 14-day free trial · Cancel anytime</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- WHO NEEDS THIS -->
+    <div class="who-section">
+      <div class="section-label">Who needs this</div>
+      <div class="who-grid">
+        <div class="who-pill">📊 Bookkeeping Firms</div>
+        <div class="who-pill">💼 Fractional CFOs</div>
+        <div class="who-pill">🏢 Small Business Owners</div>
+        <div class="who-pill">🎯 Digital Agencies</div>
+        <div class="who-pill">📋 Accounting Practices</div>
+      </div>
+    </div>
+
+    <!-- THE PROBLEM -->
+    <div class="problem-row">
+      <div class="problem-intro">Every month, money leaks from your business through problems hiding in your own financial data — invisible until someone looks.</div>
+      <div class="losses">
+        <div class="loss-card">
+          <div class="loss-num">$14,500</div>
+          <div class="loss-txt">Invoices 142 days past due. The customer hasn't paid because nobody asked.</div>
+        </div>
+        <div class="loss-card">
+          <div class="loss-num">$10,800</div>
+          <div class="loss-txt">A CRM with 5 seats. Zero logins in 120 days. Still billed monthly.</div>
+        </div>
+        <div class="loss-card">
+          <div class="loss-num">$2,400</div>
+          <div class="loss-txt">Same vendor, same amount, paid twice in 48 hours. Slipped right through.</div>
+        </div>
+        <div class="loss-card">
+          <div class="loss-num">33%</div>
+          <div class="loss-txt">A vendor's monthly charge crept up 33% over 10 months. Nobody noticed.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="how-section">
+      <div class="section-label">How it works — 3 steps, under 15 minutes</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <h4>Connect your data</h4>
+            <p>Export a CSV from QuickBooks, Xero, FreshBooks, or any accounting software. Paste it in. No integration needed.</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <h4>Press FIND MONEY</h4>
+            <p>15 profit detectors run across your data in under 60 seconds. You get a ranked list with expected dollar values.</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <h4>Act and verify</h4>
+            <p>Every finding shows the exact source records behind it. Take action, claim the result, verify when the money arrives.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHAT IT FINDS -->
+    <div class="finds-section">
+      <div class="section-label">What it finds — 15 automated detectors</div>
+      <div class="finds-grid">
+        <div class="find-row"><div class="find-dot dot-green"></div><span>Overdue invoices by customer &amp; days past due</span></div>
+        <div class="find-row"><div class="find-dot dot-green"></div><span>Failed payments never retried</span></div>
+        <div class="find-row"><div class="find-dot dot-green"></div><span>Duplicate payments to the same vendor</span></div>
+        <div class="find-row"><div class="find-dot dot-amber"></div><span>Vendor price increases tracked over time</span></div>
+        <div class="find-row"><div class="find-dot dot-amber"></div><span>Unused SaaS subscriptions with seat data</span></div>
+        <div class="find-row"><div class="find-dot dot-amber"></div><span>Duplicate software tools in the same category</span></div>
+        <div class="find-row"><div class="find-dot dot-blue"></div><span>Low-margin customers costing more than they earn</span></div>
+        <div class="find-row"><div class="find-dot dot-blue"></div><span>Stale leads &amp; abandoned quotes with $ values</span></div>
+        <div class="find-row"><div class="find-dot dot-green"></div><span>Churn risk · cashflow risk · revenue decline</span></div>
+      </div>
+    </div>
+
+    <!-- PROOF STRIP -->
+    <div class="proof-strip">
+      <div class="proof-stat"><div class="proof-num">21</div><div class="proof-label">Findings from one year of data</div></div>
+      <div class="proof-divider"></div>
+      <div class="proof-stat"><div class="proof-num">$145K</div><div class="proof-label">Expected value identified (example — sample data)</div></div>
+      <div class="proof-divider"></div>
+      <div class="proof-stat"><div class="proof-num">100%</div><div class="proof-label">Financial calculation accuracy</div></div>
+      <div class="proof-divider"></div>
+      <div class="proof-stat"><div class="proof-num">92.3%</div><div class="proof-label">Detector precision</div></div>
+      <div class="proof-divider"></div>
+      <div class="proof-stat"><div class="proof-num">&lt; 60s</div><div class="proof-label">Time to run analysis</div></div>
+    </div>
+
+    <!-- BOTTOM ROW: PRICING + EVIDENCE + QR -->
+    <div class="bottom-row">
+
+      <div class="pricing-card">
+        <div class="label">Founding Customer Pilot</div>
+        <div class="price">$128.05</div>
+        <div class="price-sub">per month · first 90 days</div>
+        <ul class="pricing-features">
+          <li>Unlimited data connections &amp; runs</li>
+          <li>All 15 profit detectors</li>
+          <li>Evidence verification workflow</li>
+          <li>Verified Profit Created tracking</li>
+          <li>Tamper-evident audit log</li>
+          <li>Email support</li>
+        </ul>
+        <div class="cancel-note">14-day free trial, no credit card required. After the 90-day pilot, continues at $128.05/month unless cancelled; any price change is announced 30 days in advance. Cancel anytime.</div>
+      </div>
+
+      <div class="evidence-col">
+        <div class="evidence-box">
+          <strong>Every finding is provable.</strong> FIND MY MONEY never shows a recommendation without the exact source records behind it — the specific invoice numbers, payment IDs, or subscription records that created the problem. If a finding is wrong, you'll see why and can dismiss it in one click.
+        </div>
+        <div class="evidence-box">
+          <strong>Only verified results count.</strong> When you act on a finding, you record the outcome. It stays "unverified" until you confirm it happened with real evidence — a bank entry, payment confirmation, or cancellation receipt. That's your <strong>Verified Profit Created</strong> — the only number that matters.
+          <div class="evidence-note">Example — sample data: validation performed on a 12-month synthetic dataset. Real results vary.</div>
+        </div>
+      </div>
+
+      <div class="qr-col">
+        <div class="qr-wrap">
+          <div style="width:110px;height:110px;overflow:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="110" height="110" viewBox="0 0 25 25">
+	<!-- Created with https://api.qrserver.com (QR Code API, see goQR.me/api for information) -->
+	<title>QR Code</title>
+	<desc>https://findmoney.java1kind.xyz</desc>
+	<rect style="fill:rgb(255, 255, 255);fill-opacity:1" x="0" y="0" width="25" height="25" />
+	<g id="elements">
+		<path style="fill:rgb(11, 122, 110)" d="M 0,0 l 1,0 0,1 -1,0 z M 1,0 l 1,0 0,1 -1,0 z M 2,0 l 1,0 0,1 -1,0 z M 3,0 l 1,0 0,1 -1,0 z M 4,0 l 1,0 0,1 -1,0 z M 5,0 l 1,0 0,1 -1,0 z M 6,0 l 1,0 0,1 -1,0 z M 10,0 l 1,0 0,1 -1,0 z M 11,0 l 1,0 0,1 -1,0 z M 13,0 l 1,0 0,1 -1,0 z M 18,0 l 1,0 0,1 -1,0 z M 19,0 l 1,0 0,1 -1,0 z M 20,0 l 1,0 0,1 -1,0 z M 21,0 l 1,0 0,1 -1,0 z M 22,0 l 1,0 0,1 -1,0 z M 23,0 l 1,0 0,1 -1,0 z M 24,0 l 1,0 0,1 -1,0 z M 0,1 l 1,0 0,1 -1,0 z M 6,1 l 1,0 0,1 -1,0 z M 8,1 l 1,0 0,1 -1,0 z M 9,1 l 1,0 0,1 -1,0 z M 12,1 l 1,0 0,1 -1,0 z M 13,1 l 1,0 0,1 -1,0 z M 14,1 l 1,0 0,1 -1,0 z M 15,1 l 1,0 0,1 -1,0 z M 16,1 l 1,0 0,1 -1,0 z M 18,1 l 1,0 0,1 -1,0 z M 24,1 l 1,0 0,1 -1,0 z M 0,2 l 1,0 0,1 -1,0 z M 2,2 l 1,0 0,1 -1,0 z M 3,2 l 1,0 0,1 -1,0 z M 4,2 l 1,0 0,1 -1,0 z M 6,2 l 1,0 0,1 -1,0 z M 9,2 l 1,0 0,1 -1,0 z M 10,2 l 1,0 0,1 -1,0 z M 12,2 l 1,0 0,1 -1,0 z M 15,2 l 1,0 0,1 -1,0 z M 18,2 l 1,0 0,1 -1,0 z M 20,2 l 1,0 0,1 -1,0 z M 21,2 l 1,0 0,1 -1,0 z M 22,2 l 1,0 0,1 -1,0 z M 24,2 l 1,0 0,1 -1,0 z M 0,3 l 1,0 0,1 -1,0 z M 2,3 l 1,0 0,1 -1,0 z M 3,3 l 1,0 0,1 -1,0 z M 4,3 l 1,0 0,1 -1,0 z M 6,3 l 1,0 0,1 -1,0 z M 8,3 l 1,0 0,1 -1,0 z M 10,3 l 1,0 0,1 -1,0 z M 11,3 l 1,0 0,1 -1,0 z M 13,3 l 1,0 0,1 -1,0 z M 14,3 l 1,0 0,1 -1,0 z M 16,3 l 1,0 0,1 -1,0 z M 18,3 l 1,0 0,1 -1,0 z M 20,3 l 1,0 0,1 -1,0 z M 21,3 l 1,0 0,1 -1,0 z M 22,3 l 1,0 0,1 -1,0 z M 24,3 l 1,0 0,1 -1,0 z M 0,4 l 1,0 0,1 -1,0 z M 2,4 l 1,0 0,1 -1,0 z M 3,4 l 1,0 0,1 -1,0 z M 4,4 l 1,0 0,1 -1,0 z M 6,4 l 1,0 0,1 -1,0 z M 10,4 l 1,0 0,1 -1,0 z M 11,4 l 1,0 0,1 -1,0 z M 13,4 l 1,0 0,1 -1,0 z M 16,4 l 1,0 0,1 -1,0 z M 18,4 l 1,0 0,1 -1,0 z M 20,4 l 1,0 0,1 -1,0 z M 21,4 l 1,0 0,1 -1,0 z M 22,4 l 1,0 0,1 -1,0 z M 24,4 l 1,0 0,1 -1,0 z M 0,5 l 1,0 0,1 -1,0 z M 6,5 l 1,0 0,1 -1,0 z M 8,5 l 1,0 0,1 -1,0 z M 12,5 l 1,0 0,1 -1,0 z M 13,5 l 1,0 0,1 -1,0 z M 15,5 l 1,0 0,1 -1,0 z M 16,5 l 1,0 0,1 -1,0 z M 18,5 l 1,0 0,1 -1,0 z M 24,5 l 1,0 0,1 -1,0 z M 0,6 l 1,0 0,1 -1,0 z M 1,6 l 1,0 0,1 -1,0 z M 2,6 l 1,0 0,1 -1,0 z M 3,6 l 1,0 0,1 -1,0 z M 4,6 l 1,0 0,1 -1,0 z M 5,6 l 1,0 0,1 -1,0 z M 6,6 l 1,0 0,1 -1,0 z M 8,6 l 1,0 0,1 -1,0 z M 10,6 l 1,0 0,1 -1,0 z M 12,6 l 1,0 0,1 -1,0 z M 14,6 l 1,0 0,1 -1,0 z M 16,6 l 1,0 0,1 -1,0 z M 18,6 l 1,0 0,1 -1,0 z M 19,6 l 1,0 0,1 -1,0 z M 20,6 l 1,0 0,1 -1,0 z M 21,6 l 1,0 0,1 -1,0 z M 22,6 l 1,0 0,1 -1,0 z M 23,6 l 1,0 0,1 -1,0 z M 24,6 l 1,0 0,1 -1,0 z M 9,7 l 1,0 0,1 -1,0 z M 11,7 l 1,0 0,1 -1,0 z M 15,7 l 1,0 0,1 -1,0 z M 16,7 l 1,0 0,1 -1,0 z M 0,8 l 1,0 0,1 -1,0 z M 1,8 l 1,0 0,1 -1,0 z M 2,8 l 1,0 0,1 -1,0 z M 3,8 l 1,0 0,1 -1,0 z M 4,8 l 1,0 0,1 -1,0 z M 6,8 l 1,0 0,1 -1,0 z M 7,8 l 1,0 0,1 -1,0 z M 8,8 l 1,0 0,1 -1,0 z M 9,8 l 1,0 0,1 -1,0 z M 11,8 l 1,0 0,1 -1,0 z M 12,8 l 1,0 0,1 -1,0 z M 13,8 l 1,0 0,1 -1,0 z M 14,8 l 1,0 0,1 -1,0 z M 15,8 l 1,0 0,1 -1,0 z M 17,8 l 1,0 0,1 -1,0 z M 19,8 l 1,0 0,1 -1,0 z M 21,8 l 1,0 0,1 -1,0 z M 23,8 l 1,0 0,1 -1,0 z M 8,9 l 1,0 0,1 -1,0 z M 11,9 l 1,0 0,1 -1,0 z M 12,9 l 1,0 0,1 -1,0 z M 16,9 l 1,0 0,1 -1,0 z M 19,9 l 1,0 0,1 -1,0 z M 23,9 l 1,0 0,1 -1,0 z M 1,10 l 1,0 0,1 -1,0 z M 2,10 l 1,0 0,1 -1,0 z M 4,10 l 1,0 0,1 -1,0 z M 5,10 l 1,0 0,1 -1,0 z M 6,10 l 1,0 0,1 -1,0 z M 7,10 l 1,0 0,1 -1,0 z M 10,10 l 1,0 0,1 -1,0 z M 12,10 l 1,0 0,1 -1,0 z M 15,10 l 1,0 0,1 -1,0 z M 20,10 l 1,0 0,1 -1,0 z M 21,10 l 1,0 0,1 -1,0 z M 23,10 l 1,0 0,1 -1,0 z M 24,10 l 1,0 0,1 -1,0 z M 0,11 l 1,0 0,1 -1,0 z M 1,11 l 1,0 0,1 -1,0 z M 7,11 l 1,0 0,1 -1,0 z M 14,11 l 1,0 0,1 -1,0 z M 16,11 l 1,0 0,1 -1,0 z M 17,11 l 1,0 0,1 -1,0 z M 18,11 l 1,0 0,1 -1,0 z M 19,11 l 1,0 0,1 -1,0 z M 24,11 l 1,0 0,1 -1,0 z M 1,12 l 1,0 0,1 -1,0 z M 2,12 l 1,0 0,1 -1,0 z M 6,12 l 1,0 0,1 -1,0 z M 9,12 l 1,0 0,1 -1,0 z M 10,12 l 1,0 0,1 -1,0 z M 12,12 l 1,0 0,1 -1,0 z M 13,12 l 1,0 0,1 -1,0 z M 14,12 l 1,0 0,1 -1,0 z M 17,12 l 1,0 0,1 -1,0 z M 18,12 l 1,0 0,1 -1,0 z M 20,12 l 1,0 0,1 -1,0 z M 22,12 l 1,0 0,1 -1,0 z M 23,12 l 1,0 0,1 -1,0 z M 24,12 l 1,0 0,1 -1,0 z M 0,13 l 1,0 0,1 -1,0 z M 1,13 l 1,0 0,1 -1,0 z M 2,13 l 1,0 0,1 -1,0 z M 8,13 l 1,0 0,1 -1,0 z M 9,13 l 1,0 0,1 -1,0 z M 11,13 l 1,0 0,1 -1,0 z M 14,13 l 1,0 0,1 -1,0 z M 16,13 l 1,0 0,1 -1,0 z M 19,13 l 1,0 0,1 -1,0 z M 21,13 l 1,0 0,1 -1,0 z M 23,13 l 1,0 0,1 -1,0 z M 0,14 l 1,0 0,1 -1,0 z M 3,14 l 1,0 0,1 -1,0 z M 6,14 l 1,0 0,1 -1,0 z M 7,14 l 1,0 0,1 -1,0 z M 8,14 l 1,0 0,1 -1,0 z M 9,14 l 1,0 0,1 -1,0 z M 10,14 l 1,0 0,1 -1,0 z M 12,14 l 1,0 0,1 -1,0 z M 13,14 l 1,0 0,1 -1,0 z M 14,14 l 1,0 0,1 -1,0 z M 15,14 l 1,0 0,1 -1,0 z M 16,14 l 1,0 0,1 -1,0 z M 17,14 l 1,0 0,1 -1,0 z M 19,14 l 1,0 0,1 -1,0 z M 20,14 l 1,0 0,1 -1,0 z M 21,14 l 1,0 0,1 -1,0 z M 23,14 l 1,0 0,1 -1,0 z M 24,14 l 1,0 0,1 -1,0 z M 0,15 l 1,0 0,1 -1,0 z M 2,15 l 1,0 0,1 -1,0 z M 4,15 l 1,0 0,1 -1,0 z M 5,15 l 1,0 0,1 -1,0 z M 7,15 l 1,0 0,1 -1,0 z M 11,15 l 1,0 0,1 -1,0 z M 16,15 l 1,0 0,1 -1,0 z M 19,15 l 1,0 0,1 -1,0 z M 20,15 l 1,0 0,1 -1,0 z M 24,15 l 1,0 0,1 -1,0 z M 0,16 l 1,0 0,1 -1,0 z M 2,16 l 1,0 0,1 -1,0 z M 3,16 l 1,0 0,1 -1,0 z M 6,16 l 1,0 0,1 -1,0 z M 8,16 l 1,0 0,1 -1,0 z M 9,16 l 1,0 0,1 -1,0 z M 11,16 l 1,0 0,1 -1,0 z M 12,16 l 1,0 0,1 -1,0 z M 13,16 l 1,0 0,1 -1,0 z M 14,16 l 1,0 0,1 -1,0 z M 16,16 l 1,0 0,1 -1,0 z M 17,16 l 1,0 0,1 -1,0 z M 18,16 l 1,0 0,1 -1,0 z M 19,16 l 1,0 0,1 -1,0 z M 20,16 l 1,0 0,1 -1,0 z M 22,16 l 1,0 0,1 -1,0 z M 8,17 l 1,0 0,1 -1,0 z M 9,17 l 1,0 0,1 -1,0 z M 10,17 l 1,0 0,1 -1,0 z M 11,17 l 1,0 0,1 -1,0 z M 15,17 l 1,0 0,1 -1,0 z M 16,17 l 1,0 0,1 -1,0 z M 20,17 l 1,0 0,1 -1,0 z M 21,17 l 1,0 0,1 -1,0 z M 0,18 l 1,0 0,1 -1,0 z M 1,18 l 1,0 0,1 -1,0 z M 2,18 l 1,0 0,1 -1,0 z M 3,18 l 1,0 0,1 -1,0 z M 4,18 l 1,0 0,1 -1,0 z M 5,18 l 1,0 0,1 -1,0 z M 6,18 l 1,0 0,1 -1,0 z M 8,18 l 1,0 0,1 -1,0 z M 16,18 l 1,0 0,1 -1,0 z M 18,18 l 1,0 0,1 -1,0 z M 20,18 l 1,0 0,1 -1,0 z M 22,18 l 1,0 0,1 -1,0 z M 23,18 l 1,0 0,1 -1,0 z M 24,18 l 1,0 0,1 -1,0 z M 0,19 l 1,0 0,1 -1,0 z M 6,19 l 1,0 0,1 -1,0 z M 10,19 l 1,0 0,1 -1,0 z M 12,19 l 1,0 0,1 -1,0 z M 14,19 l 1,0 0,1 -1,0 z M 16,19 l 1,0 0,1 -1,0 z M 20,19 l 1,0 0,1 -1,0 z M 21,19 l 1,0 0,1 -1,0 z M 23,19 l 1,0 0,1 -1,0 z M 0,20 l 1,0 0,1 -1,0 z M 2,20 l 1,0 0,1 -1,0 z M 3,20 l 1,0 0,1 -1,0 z M 4,20 l 1,0 0,1 -1,0 z M 6,20 l 1,0 0,1 -1,0 z M 8,20 l 1,0 0,1 -1,0 z M 9,20 l 1,0 0,1 -1,0 z M 11,20 l 1,0 0,1 -1,0 z M 12,20 l 1,0 0,1 -1,0 z M 13,20 l 1,0 0,1 -1,0 z M 15,20 l 1,0 0,1 -1,0 z M 16,20 l 1,0 0,1 -1,0 z M 17,20 l 1,0 0,1 -1,0 z M 18,20 l 1,0 0,1 -1,0 z M 19,20 l 1,0 0,1 -1,0 z M 20,20 l 1,0 0,1 -1,0 z M 22,20 l 1,0 0,1 -1,0 z M 23,20 l 1,0 0,1 -1,0 z M 0,21 l 1,0 0,1 -1,0 z M 2,21 l 1,0 0,1 -1,0 z M 3,21 l 1,0 0,1 -1,0 z M 4,21 l 1,0 0,1 -1,0 z M 6,21 l 1,0 0,1 -1,0 z M 8,21 l 1,0 0,1 -1,0 z M 9,21 l 1,0 0,1 -1,0 z M 11,21 l 1,0 0,1 -1,0 z M 14,21 l 1,0 0,1 -1,0 z M 17,21 l 1,0 0,1 -1,0 z M 18,21 l 1,0 0,1 -1,0 z M 20,21 l 1,0 0,1 -1,0 z M 21,21 l 1,0 0,1 -1,0 z M 22,21 l 1,0 0,1 -1,0 z M 23,21 l 1,0 0,1 -1,0 z M 24,21 l 1,0 0,1 -1,0 z M 0,22 l 1,0 0,1 -1,0 z M 2,22 l 1,0 0,1 -1,0 z M 3,22 l 1,0 0,1 -1,0 z M 4,22 l 1,0 0,1 -1,0 z M 6,22 l 1,0 0,1 -1,0 z M 8,22 l 1,0 0,1 -1,0 z M 16,22 l 1,0 0,1 -1,0 z M 21,22 l 1,0 0,1 -1,0 z M 22,22 l 1,0 0,1 -1,0 z M 24,22 l 1,0 0,1 -1,0 z M 0,23 l 1,0 0,1 -1,0 z M 6,23 l 1,0 0,1 -1,0 z M 8,23 l 1,0 0,1 -1,0 z M 11,23 l 1,0 0,1 -1,0 z M 12,23 l 1,0 0,1 -1,0 z M 14,23 l 1,0 0,1 -1,0 z M 15,23 l 1,0 0,1 -1,0 z M 16,23 l 1,0 0,1 -1,0 z M 17,23 l 1,0 0,1 -1,0 z M 18,23 l 1,0 0,1 -1,0 z M 19,23 l 1,0 0,1 -1,0 z M 20,23 l 1,0 0,1 -1,0 z M 21,23 l 1,0 0,1 -1,0 z M 24,23 l 1,0 0,1 -1,0 z M 0,24 l 1,0 0,1 -1,0 z M 1,24 l 1,0 0,1 -1,0 z M 2,24 l 1,0 0,1 -1,0 z M 3,24 l 1,0 0,1 -1,0 z M 4,24 l 1,0 0,1 -1,0 z M 5,24 l 1,0 0,1 -1,0 z M 6,24 l 1,0 0,1 -1,0 z M 8,24 l 1,0 0,1 -1,0 z M 10,24 l 1,0 0,1 -1,0 z M 11,24 l 1,0 0,1 -1,0 z M 12,24 l 1,0 0,1 -1,0 z M 13,24 l 1,0 0,1 -1,0 z M 14,24 l 1,0 0,1 -1,0 z M 18,24 l 1,0 0,1 -1,0 z M 19,24 l 1,0 0,1 -1,0 z M 20,24 l 1,0 0,1 -1,0 z M 21,24 l 1,0 0,1 -1,0 z M 22,24 l 1,0 0,1 -1,0 z M 23,24 l 1,0 0,1 -1,0 z M 24,24 l 1,0 0,1 -1,0 z " />
+	</g>
+            </svg>
+          </div>
+        </div>
+        <div class="qr-url">findmoney.java1kind.xyz</div>
+        <div class="qr-cta">Scan to try it free<br>or visit the site</div>
+      </div>
+
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div><strong>FIND MY MONEY™</strong> · A <strong>JAVA1KIND™</strong> Product · hello@java1kind.xyz</div>
+    <div>Expected values are estimates based on recovery-rate assumptions, not guarantees. Only verified results count toward Verified Profit Created.</div>
+    <div>Copyright © Devin B. Royal. All Rights Reserved.</div>
+  </div>
+
+</div>
+</body>
+</html>

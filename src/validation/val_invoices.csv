@@ -1,0 +1,73 @@
+id,customer,amount,currency,date,due_date,status,product,cost_amount
+INV-2025-001,Harbor Digital,12000.00,USD,2025-01-08,2025-02-07,paid,Web Development,7200.00
+INV-2025-002,BrightSpark Agency,8500.00,USD,2025-01-12,2025-02-11,paid,SEO Retainer,3400.00
+INV-2025-003,Stonehaven Media,9500.00,USD,2025-01-15,2025-02-14,paid,Content Strategy,4750.00
+INV-2025-004,CheapDeals Inc,5000.00,USD,2025-01-20,2025-02-19,paid,Social Media,4700.00
+INV-2025-005,OldClient Corp,8000.00,USD,2025-01-22,2025-02-21,paid,Branding,4000.00
+INV-2025-006,Riverside Bakery,2200.00,USD,2025-01-25,2025-02-24,paid,Logo Design,880.00
+INV-2025-007,Harbor Digital,12000.00,USD,2025-02-08,2025-03-10,paid,Web Development,7200.00
+INV-2025-008,BrightSpark Agency,8500.00,USD,2025-02-12,2025-03-14,paid,SEO Retainer,3400.00
+INV-2025-009,Stonehaven Media,9500.00,USD,2025-02-15,2025-03-17,paid,Content Strategy,4750.00
+INV-2025-010,CheapDeals Inc,5000.00,USD,2025-02-18,2025-03-20,paid,Social Media,4700.00
+INV-2025-011,OldClient Corp,8000.00,USD,2025-02-22,2025-03-24,paid,Branding,4000.00
+INV-2025-012,Harbor Digital,12000.00,USD,2025-03-08,2025-04-07,paid,Web Development,7200.00
+INV-2025-013,BrightSpark Agency,8500.00,USD,2025-03-14,2025-04-13,paid,SEO Retainer,3400.00
+INV-2025-014,Stonehaven Media,9500.00,USD,2025-03-15,2025-04-14,paid,Content Strategy,4750.00
+INV-2025-015,CheapDeals Inc,5000.00,USD,2025-03-19,2025-04-18,paid,Social Media,4700.00
+INV-2025-016,OldClient Corp,8000.00,USD,2025-03-25,2025-04-24,paid,Branding,4000.00
+INV-2025-017,Harbor Digital,12000.00,USD,2025-04-08,2025-05-08,paid,Web Development,7200.00
+INV-2025-018,BrightSpark Agency,8500.00,USD,2025-04-12,2025-05-12,paid,SEO Retainer,3400.00
+INV-2025-019,Stonehaven Media,9500.00,USD,2025-04-15,2025-05-15,paid,Content Strategy,4750.00
+INV-2025-020,CheapDeals Inc,5000.00,USD,2025-04-20,2025-05-20,paid,Social Media,4700.00
+INV-2025-021,OldClient Corp,8000.00,USD,2025-04-22,2025-05-22,paid,Branding,4000.00
+INV-2025-022,Harbor Digital,12000.00,USD,2025-05-08,2025-06-07,paid,Web Development,7200.00
+INV-2025-023,BrightSpark Agency,8500.00,USD,2025-05-12,2025-06-11,paid,SEO Retainer,3400.00
+INV-2025-024,Stonehaven Media,9500.00,USD,2025-05-15,2025-06-14,paid,Content Strategy,4750.00
+INV-2025-025,CheapDeals Inc,5000.00,USD,2025-05-19,2025-06-18,paid,Social Media,4700.00
+INV-2025-026,OldClient Corp,8000.00,USD,2025-05-22,2025-06-21,paid,Branding,4000.00
+INV-2025-027,Harbor Digital,12000.00,USD,2025-06-08,2025-07-08,paid,Web Development,7200.00
+INV-2025-028,BrightSpark Agency,8500.00,USD,2025-06-12,2025-07-12,paid,SEO Retainer,3400.00
+INV-2025-029,Stonehaven Media,9500.00,USD,2025-06-15,2025-07-15,paid,Content Strategy,4750.00
+INV-2025-030,CheapDeals Inc,5000.00,USD,2025-06-19,2025-07-19,paid,Social Media,4700.00
+INV-2025-031,OldClient Corp,8000.00,USD,2025-06-15,2025-07-15,paid,Branding,4000.00
+INV-2025-032,Harbor Digital,15000.00,USD,2025-07-08,2025-08-07,paid,Web Development,9000.00
+INV-2025-033,BrightSpark Agency,8500.00,USD,2025-07-12,2025-08-11,paid,SEO Retainer,3400.00
+INV-2025-034,Stonehaven Media,9500.00,USD,2025-07-15,2025-08-14,paid,Content Strategy,4750.00
+INV-2025-035,CheapDeals Inc,5000.00,USD,2025-07-19,2025-08-18,paid,Social Media,4700.00
+INV-2025-036,Harbor Digital,15000.00,USD,2025-08-08,2025-09-07,paid,Web Development,9000.00
+INV-2025-037,BrightSpark Agency,8500.00,USD,2025-08-12,2025-09-11,paid,SEO Retainer,3400.00
+INV-2025-038,Stonehaven Media,9500.00,USD,2025-08-15,2025-09-14,paid,Content Strategy,4750.00
+INV-2025-039,CheapDeals Inc,5000.00,USD,2025-08-19,2025-09-18,paid,Social Media,4700.00
+INV-2025-040,Harbor Digital,15000.00,USD,2025-09-08,2025-10-08,paid,Web Development,9000.00
+INV-2025-041,BrightSpark Agency,8500.00,USD,2025-09-12,2025-10-12,paid,SEO Retainer,3400.00
+INV-2025-042,Stonehaven Media,9500.00,USD,2025-09-15,2025-10-15,paid,Content Strategy,4750.00
+INV-2025-043,CheapDeals Inc,5000.00,USD,2025-09-19,2025-10-19,paid,Social Media,4700.00
+INV-2025-044,Harbor Digital,15000.00,USD,2025-10-08,2025-11-07,paid,Web Development,9000.00
+INV-2025-045,BrightSpark Agency,8500.00,USD,2025-10-12,2025-11-11,paid,SEO Retainer,3400.00
+INV-2025-046,Stonehaven Media,9500.00,USD,2025-10-15,2025-11-14,paid,Content Strategy,4750.00
+INV-2025-047,Stonehaven Media,8500.00,USD,2025-08-10,2025-09-09,unpaid,Web Audit,5100.00
+INV-2025-048,CheapDeals Inc,5000.00,USD,2025-10-19,2025-11-18,paid,Social Media,4700.00
+INV-2025-049,Harbor Digital,15000.00,USD,2025-11-08,2025-12-08,paid,Web Development,9000.00
+INV-2025-050,BrightSpark Agency,8500.00,USD,2025-11-12,2025-12-12,paid,SEO Retainer,3400.00
+INV-2025-051,Stonehaven Media,9500.00,USD,2025-11-15,2025-12-15,paid,Content Strategy,4750.00
+INV-2025-052,CheapDeals Inc,5000.00,USD,2025-11-19,2025-12-19,paid,Social Media,4700.00
+INV-2025-053,Harbor Digital,8500.00,USD,2025-12-08,2026-01-07,paid,Consulting,5100.00
+INV-2025-054,BrightSpark Agency,8500.00,USD,2025-12-12,2026-01-11,paid,SEO Retainer,3400.00
+INV-2025-055,CheapDeals Inc,5000.00,USD,2025-12-19,2026-01-18,paid,Social Media,4700.00
+INV-2025-056,Riverside Bakery,2200.00,USD,2025-06-10,2025-07-10,paid,Monthly Social,880.00
+INV-2025-057,Riverside Bakery,2200.00,USD,2025-07-10,2025-08-09,paid,Monthly Social,880.00
+INV-2025-058,Riverside Bakery,2200.00,USD,2025-08-10,2025-09-09,paid,Monthly Social,880.00
+INV-2025-059,Riverside Bakery,2200.00,USD,2025-09-10,2025-10-10,paid,Monthly Social,880.00
+INV-2025-060,Riverside Bakery,2200.00,USD,2025-10-10,2025-11-09,paid,Monthly Social,880.00
+INV-2025-061,Stonehaven Media,6000.00,USD,2025-09-20,2025-10-20,unpaid,Brand Refresh,3600.00
+INV-2025-062,Riverside Bakery,3200.00,USD,2025-11-01,2025-11-30,unpaid,Holiday Campaign,1280.00
+INV-2025-063,OldClient Corp,8000.00,USD,2025-03-20,2025-04-19,paid,Branding,4000.00
+INV-2025-064,OldClient Corp,8000.00,USD,2025-04-20,2025-05-20,paid,Branding,4000.00
+INV-2025-065,OldClient Corp,8000.00,USD,2025-05-20,2025-06-19,paid,Branding,4000.00
+INV-2025-066,Harbor Digital,3600.00,USD,2025-11-20,2025-12-20,paid,Strategy Session,2160.00
+INV-2025-067,BrightSpark Agency,3200.00,USD,2025-12-01,2025-12-31,paid,Year-end Review,1920.00
+INV-2025-068,Stonehaven Media,8500.00,USD,2025-12-01,2025-12-31,paid,Q4 Content,5100.00
+INV-2025-069,CheapDeals Inc,5000.00,USD,2025-08-19,2025-09-18,paid,Social Media,4700.00
+INV-2025-070,CheapDeals Inc,5000.00,USD,2025-08-19,2025-09-18,paid,Social Media,4700.00
+INV-2025-099,Harbor Digital,5000.00,USD,2025-06-01,2025-07-01,paid,Misc,3000.00
+INV-2025-089,Riverside Bakery,3200.00,USD,2025-10-01,2025-10-31,unpaid,Q4 Campaign Setup,1280.00

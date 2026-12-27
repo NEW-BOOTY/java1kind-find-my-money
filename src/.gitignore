@@ -1,0 +1,55 @@
+# --- runtime ---
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# --- test cache ---
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- application data (NEVER commit financial records or secrets) ---
+data/
+*.db
+*.db-shm
+*.db-wal
+*.db-bak
+*.db.bak
+*.sqlite
+*.sqlite3
+
+# --- secrets ---
+.env
+.env.*
+!.env.example
+*.secret_key
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# --- deployment artefacts ---
+*.log
+logs/
+dist/
+build/
+*.egg-info/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- Logs (directory tracked, contents excluded) ---
+logs/*
+!logs/.gitkeep
+
+# --- Docker ---
+docker-compose.override.yml

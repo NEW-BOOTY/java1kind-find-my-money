@@ -1,0 +1,25 @@
+id,vendor,product,amount,currency,date,category
+EXP-2025-T01,TechHosting Inc,Cloud Servers,850.00,USD,2025-01-05,hosting
+EXP-2025-T02,TechHosting Inc,Cloud Servers,850.00,USD,2025-02-05,hosting
+EXP-2025-T03,TechHosting Inc,Cloud Servers,850.00,USD,2025-03-05,hosting
+EXP-2025-T04,TechHosting Inc,Cloud Servers,850.00,USD,2025-04-05,hosting
+EXP-2025-T05,TechHosting Inc,Cloud Servers,850.00,USD,2025-05-05,hosting
+EXP-2025-T06,TechHosting Inc,Cloud Servers,850.00,USD,2025-06-05,hosting
+EXP-2025-T07,TechHosting Inc,Cloud Servers,850.00,USD,2025-07-05,hosting
+EXP-2025-T08,TechHosting Inc,Cloud Servers,850.00,USD,2025-08-05,hosting
+EXP-2025-T09,TechHosting Inc,Cloud Servers,850.00,USD,2025-09-05,hosting
+EXP-2025-T10,TechHosting Inc,Cloud Servers,850.00,USD,2025-10-05,hosting
+EXP-2025-T11,TechHosting Inc,Cloud Servers,850.00,USD,2025-11-05,hosting
+EXP-2025-T12,TechHosting Inc,Cloud Servers,850.00,USD,2025-12-05,hosting
+EXP-2025-D01,Designware Pro,Creative Suite,300.00,USD,2025-01-10,software
+EXP-2025-D02,Designware Pro,Creative Suite,300.00,USD,2025-02-10,software
+EXP-2025-D03,Designware Pro,Creative Suite,320.00,USD,2025-03-10,software
+EXP-2025-D04,Designware Pro,Creative Suite,320.00,USD,2025-04-10,software
+EXP-2025-D05,Designware Pro,Creative Suite,340.00,USD,2025-05-10,software
+EXP-2025-D06,Designware Pro,Creative Suite,340.00,USD,2025-06-10,software
+EXP-2025-D07,Designware Pro,Creative Suite,360.00,USD,2025-07-10,software
+EXP-2025-D08,Designware Pro,Creative Suite,360.00,USD,2025-08-10,software
+EXP-2025-D09,Designware Pro,Creative Suite,380.00,USD,2025-09-10,software
+EXP-2025-D10,Designware Pro,Creative Suite,400.00,USD,2025-10-10,software
+EXP-2025-D11,Designware Pro,Creative Suite,400.00,USD,2025-11-10,software
+EXP-2025-D12,Designware Pro,Creative Suite,400.00,USD,2025-12-10,software
